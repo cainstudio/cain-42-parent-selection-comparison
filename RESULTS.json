@@ -1,0 +1,104 @@
+{
+ "tests": {
+  "T1": {
+   "against": "openevolve",
+   "difference_points": -0.519,
+   "interval": [
+    -0.769,
+    -0.257
+   ],
+   "cain_better:worse": [
+    28,
+    12
+   ],
+   "p_corrected": 0.00054,
+   "verdict": "WIN"
+  },
+  "T2": {
+   "against": "openevolve cells",
+   "difference_points": -0.613,
+   "interval": [
+    -0.876,
+    -0.328
+   ],
+   "cain_better:worse": [
+    30,
+    10
+   ],
+   "p_corrected": 0.00041,
+   "verdict": "WIN"
+  },
+  "T3": {
+   "against": "dgm",
+   "difference_points": -0.674,
+   "interval": [
+    -0.891,
+    -0.452
+   ],
+   "cain_better:worse": [
+    32,
+    8
+   ],
+   "p_corrected": 1e-05,
+   "verdict": "WIN"
+  },
+  "T4": {
+   "against": "dgm rescaled",
+   "difference_points": -0.578,
+   "interval": [
+    -0.803,
+    -0.341
+   ],
+   "cain_better:worse": [
+    31,
+    9
+   ],
+   "p_corrected": 7e-05,
+   "verdict": "WIN"
+  }
+ },
+ "waste_percent": {
+  "cain archive": {
+   "both": 3.336,
+   "uniform": 3.39,
+   "weibull": 3.282,
+   "seconds": 1.9
+  },
+  "greedy": {
+   "both": 3.262,
+   "uniform": 3.422,
+   "weibull": 3.101,
+   "seconds": 2.1
+  },
+  "random": {
+   "both": 3.553,
+   "uniform": 3.432,
+   "weibull": 3.673,
+   "seconds": 1.7
+  },
+  "dgm": {
+   "both": 4.01,
+   "uniform": 4.096,
+   "weibull": 3.925,
+   "seconds": 2.4
+  },
+  "dgm rescaled": {
+   "both": 3.915,
+   "uniform": 4.006,
+   "weibull": 3.824,
+   "seconds": 2.6
+  },
+  "openevolve": {
+   "both": 3.855,
+   "uniform": 3.901,
+   "weibull": 3.809,
+   "seconds": 6.6
+  },
+  "openevolve cells": {
+   "both": 3.949,
+   "uniform": 3.957,
+   "weibull": 3.941,
+   "seconds": 15.1
+  }
+ }
+}
