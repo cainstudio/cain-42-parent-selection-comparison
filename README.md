@@ -108,6 +108,9 @@ Greedy and random were not among the four preregistered tests, so they get no ve
 - **One run.** 40 tasks x 2 worlds, seeds from 130,000,000. No repeat with fresh seeds yet.
 - **The OpenEvolve arms do not reproduce exactly from the same seed**, found during review of this run. Their database draws on state we do not control from the seed, so those two columns move a little between runs. The CAIN, DGM, greedy and random arms are deterministic. This is a reason to repeat the run before leaning on the exact OpenEvolve margins.
 
+## A stopped run, kept in the open
+[`run3-stopped/`](run3-stopped) holds 337 rows of a run that was **deliberately stopped and never completed**. Its CAIN arm drew parents from the whole candidate pool instead of from the archive cells, so it was comparing a weakened CAIN against full-strength competitors; neither a win nor a loss would have meant anything. The rows and the full explanation are kept rather than deleted. [`bench3/`](bench3) holds its code, which run 4 imports its competitor rules from -- that directory was missing from the first publication of run 4, so `compare4.py` could not be run by anyone else. That is fixed.
+
 ## Research behind run 2
 [`research/`](research) holds the census that chose run 2's opponents: **30 RSI systems recorded, 27 cloned, 1.75 million lines of Python read statically, none executed.** It corrects five claims we had been given, names where this field is **ahead of CAIN** (breadth of benchmarks, lineage selection, anti-overfitting, replay), and includes an audit of which parts of CAIN exist as working software — **11 of 24 components are not implemented at all.**
 
