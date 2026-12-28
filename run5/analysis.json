@@ -6,7 +6,7 @@
     55.65,
     62.71
    ],
-   "p_corrected": 0.0
+   "p_corrected": 3.815e-06
   },
   "T2 vs best fit mapped": {
    "difference": 2.5,
@@ -14,7 +14,7 @@
     2.2,
     2.8
    ],
-   "p_corrected": 0.0
+   "p_corrected": 3.815e-06
   }
  },
  "means": {
@@ -23,5 +23,6 @@
   "carried": 159.233,
   "champion_median": 245.017,
   "best_of_160_on_scheduling_selection_biased": 98.304
- }
+ },
+ "note": "p_corrected is the Holm-corrected two-sided Wilcoxon signed-rank p-value over the two planned tests. An earlier version of this file rounded both to 5 decimal places and so printed 0.0, which is not a possible p-value."
 }
