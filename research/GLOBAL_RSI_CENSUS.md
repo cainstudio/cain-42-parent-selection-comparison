@@ -45,5 +45,8 @@ Both are small, readable, and directly comparable to CAIN's own parent rule, bec
 ## The warning this census found
 RRSI's central finding is that **optimising against a fixed set of tasks produces overfitting.** Our own four wins were measured on one task family that CAIN's archive was developed on. That is the shape of problem RRSI describes. Before building anything on top of those wins, we should repeat them with the RRSI arm present and with held-out task families.
 
+## A licence finding that constrains use
+`PKU-YuanGroup/RSI4S` is MIT, but it also ships `HYPERAGENTS-LICENSE.md`: **Creative Commons Attribution-NonCommercial-ShareAlike 4.0**. Part of what that repository carries is **NonCommercial**, and FIRME AI Corporation is a company. **Its benchmark tasks cannot simply be adopted**, and the NC-covered parts must be identified file by file before any of them are used, not after.
+
 ## Limits of this census
 One pass, by one reader, on one day. Static reading can miss what a system does at runtime, and a README claim repeated here is still a README claim. Nothing was executed, so **no competitive claim of any kind follows from this document.**
