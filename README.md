@@ -108,6 +108,15 @@ Greedy and random were not among the four preregistered tests, so they get no ve
 - **One run.** 40 tasks x 2 worlds, seeds from 130,000,000. No repeat with fresh seeds yet.
 - **The OpenEvolve arms do not reproduce exactly from the same seed**, found during review of this run. Their database draws on state we do not control from the seed, so those two columns move a little between runs. The CAIN, DGM, greedy and random arms are deterministic. This is a reason to repeat the run before leaning on the exact OpenEvolve margins.
 
+## Who actually did what
+[`attribution/`](attribution) separates the software's contribution from its operator's, because conflating them is the easiest way to overstate a system like this.
+
+**All of the CAIN software that produced every result here is 277 lines**: a mutation-based formula search, a quality-diversity archive, and two task evaluators. Reasoning, planning, working memory, metacognition, cognitive routing and agent coordination are **not implemented**, and that empty inventory is recorded as a finding rather than filled in with proposals.
+
+**None of those files references a model, an API, a key or the network** -- checked, not assumed. So the separation is clean in both directions: once a run starts, no language model is in the loop, which means **every score published here is the software alone**. And every research question, experiment design, preregistration, competitor reimplementation, defect discovery and statistical analysis in this repository came from the operating agent, not from CAIN.
+
+The prediction ledger, with plan-freeze timestamps, is in the same folder: four predictions recorded before their data existed, two correct, one wrong, one open. That is a qualitative record, **not** statistically established calibration, and it belongs to the agent rather than to the software.
+
 ## A stopped run, kept in the open
 [`run3-stopped/`](run3-stopped) holds 337 rows of a run that was **deliberately stopped and never completed**. Its CAIN arm drew parents from the whole candidate pool instead of from the archive cells, so it was comparing a weakened CAIN against full-strength competitors; neither a win nor a loss would have meant anything. The rows and the full explanation are kept rather than deleted. [`bench3/`](bench3) holds its code, which run 4 imports its competitor rules from -- that directory was missing from the first publication of run 4, so `compare4.py` could not be run by anyone else. That is fixed.
 

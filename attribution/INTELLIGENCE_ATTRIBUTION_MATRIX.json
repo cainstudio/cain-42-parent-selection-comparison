@@ -1,0 +1,113 @@
+{
+ "generated": "2026-12-28",
+ "scope": "every result published on 2026-12-28",
+ "cain_software": {
+  "total_lines": 277,
+  "files": {
+   "search.py": 97,
+   "archive.py": 51,
+   "pack.c": 11,
+   "schedule.py": 64,
+   "anyfamily.py": 54
+  },
+  "calls_a_language_model": false,
+  "checked_by": "grep for openai|anthropic|claude|gpt|llm|requests|urllib|http|api_key|model -- no matches",
+  "implemented": [
+   "formula search by mutation",
+   "quality-diversity archive",
+   "bin-packing evaluator",
+   "scheduling evaluator"
+  ],
+  "not_implemented": [
+   "reasoning engine",
+   "planning system",
+   "working memory",
+   "episodic memory",
+   "semantic memory",
+   "procedural memory",
+   "metacognition",
+   "uncertainty estimation",
+   "cognitive routing",
+   "agent coordination",
+   "problem decomposition"
+  ]
+ },
+ "attribution": {
+  "CAIN_SOFTWARE": [
+   "candidate generation by mutation",
+   "candidate measurement",
+   "archive maintenance",
+   "task evaluation"
+  ],
+  "EXTERNAL_LLM_AGENT": [
+   "research questions",
+   "experiment design",
+   "frozen preregistrations",
+   "reimplementation of five competitor rules",
+   "the scheduling task family",
+   "defect discovery",
+   "statistical analysis",
+   "publication wording"
+  ],
+  "HUMAN_RESEARCHER": [
+   "authorisation of every publication",
+   "research direction",
+   "the directives"
+  ],
+  "INDEPENDENT_VERIFIER": []
+ },
+ "runs_without_an_external_agent_in_the_loop": [
+  "run1",
+  "run2",
+  "run4",
+  "run5",
+  "run6"
+ ],
+ "predictions": [
+  {
+   "plan": "PLAN4.md",
+   "frozen": "2026-12-28T22:53:07Z",
+   "prediction": "the seven wins will not fully survive a second domain",
+   "outcome": "one of seven; CAIN sixth of ten",
+   "correct": true,
+   "attributed_to": "EXTERNAL_LLM_AGENT"
+  },
+  {
+   "plan": "PLAN5.md",
+   "frozen": "2026-12-28T22:58:42Z",
+   "prediction": "T2 will show no difference; nothing transferred",
+   "outcome": "worse than its own starting formula on 0 of 20 tasks",
+   "correct": true,
+   "attributed_to": "EXTERNAL_LLM_AGENT"
+  },
+  {
+   "plan": "PLAN6.md",
+   "frozen": "2026-12-28T23:32:34Z",
+   "prediction": "the wins will survive four new distributions of the same problem",
+   "outcome": null,
+   "correct": null,
+   "attributed_to": "EXTERNAL_LLM_AGENT"
+  },
+  {
+   "plan": "pre-run-2 statement",
+   "frozen": null,
+   "prediction": "HGM's lineage rule looked like the better idea",
+   "outcome": "HGM finished fourth of six",
+   "correct": false,
+   "attributed_to": "EXTERNAL_LLM_AGENT"
+  }
+ ],
+ "calibration": {
+  "qualitative": "4 predictions, 2 correct, 1 wrong, 1 open",
+  "statistically_established": false,
+  "note": "four predictions cannot establish probability calibration; this is a qualitative record and it belongs to the external agent, not to CAIN software"
+ },
+ "status": {
+  "AGI": "NOT_ESTABLISHED",
+  "RSI": "EXPERIMENTAL",
+  "independent_external_replications": 0,
+  "cross_domain_transfer": "FAIL",
+  "generalisation_of_parent_rule_advantage": "FAIL on 6 of 7 tests",
+  "generational_compounding": "FAIL"
+ }
+}
