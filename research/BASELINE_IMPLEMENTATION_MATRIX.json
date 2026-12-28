@@ -1,0 +1,159 @@
+{
+ "audit": "CAIN-42 Frontier Fusion, gate G0: what exists as working software",
+ "audited_on": "2026-12-28",
+ "method": "read from this working tree and from the live repositories. A component counts as implemented only if code exists and runs; a name in a brief counts as nothing.",
+ "warning": "Five large missions were issued on 2026-12-28 (Victory Amplification, Omega Evolution, Singularity-2027, Infinite Feed, Frontier Fusion), together naming roughly 60 phases. Most of their components are NOT_IMPLEMENTED. This matrix exists so that is visible rather than implied.",
+ "counts": {
+  "IMPLEMENTED_AND_TESTED": 7,
+  "IMPLEMENTED_NOT_VALIDATED": 1,
+  "NOT_IMPLEMENTED": 11,
+  "PARTIALLY_IMPLEMENTED": 2,
+  "BLOCKED": 3
+ },
+ "components": [
+  {
+   "component": "frozen head-to-head benchmark, run 1",
+   "status": "IMPLEMENTED_AND_TESTED",
+   "evidence": "bench/ (PLAN.md, compare.py, analyse.py, FROZEN.sha256), run1/rows.jsonl 560 rows",
+   "note": "7 arms, 40 tasks x 2 worlds, 1000 candidates each. Four preregistered Wilcoxon/Holm tests, all WIN. Published at cainstudio/cain-42-parent-selection-comparison 65eb519."
+  },
+  {
+   "component": "HGM lineage-selection arm",
+   "status": "IMPLEMENTED_AND_TESTED",
+   "evidence": "bench2/compare2.py class HGM",
+   "note": "Reimplemented from metauto-ai/HGM 013872d, cited by line. Equivalence of the fast and slow forms checked on 40 random trees, 0 mismatches. RUNNING, no result yet."
+  },
+  {
+   "component": "RRSI regularized-acceptance arm",
+   "status": "IMPLEMENTED_AND_TESTED",
+   "evidence": "bench2/compare2.py class RRSI",
+   "note": "Reimplemented from google-research/rrsi 59cfe48 at its config defaults. RUNNING, no result yet."
+  },
+  {
+   "component": "OpenEvolve and DGM arms",
+   "status": "IMPLEMENTED_AND_TESTED",
+   "evidence": "bench/compare.py classes OpenEvolve, DGM",
+   "note": "OpenEvolve uses their real ProgramDatabase; DGM's score_child_prop is a reimplementation, disclosed as such."
+  },
+  {
+   "component": "global RSI census, Phase 1",
+   "status": "IMPLEMENTED_AND_TESTED",
+   "evidence": "research/singularity_2027/competitive_intelligence/ (4 files), competitors/ (27 clones)",
+   "note": "30 systems, 27 inspected statically, 1.75M lines read, none executed. Corrected five claims in the briefs."
+  },
+  {
+   "component": "open-core governance tools",
+   "status": "IMPLEMENTED_AND_TESTED",
+   "evidence": "cainstudio/cain42-{governed-memory,quorum-audit,proofloop,falsework,flight-recorder}",
+   "note": "181 tests pass. Independently audited by Grokbot across 16 scans; 11 of our own 34 attacks still succeed, all documented."
+  },
+  {
+   "component": "sealed evidence and verifiers",
+   "status": "IMPLEMENTED_AND_TESTED",
+   "evidence": "cain42-rsi-portal/record/",
+   "note": "verify_all.py, 65 of 65 verifier cases, strict verifier 43/43. 42 external attacks moved no sealed record in Scan 16."
+  },
+  {
+   "component": "RSI-Compass Tier 2 costing",
+   "status": "IMPLEMENTED_NOT_VALIDATED",
+   "evidence": "research/competitive_intelligence/RSI_COMPASS_COST.md, COST_LEDGER.csv, TIER2_RUNBOOK.md",
+   "note": "About USD 25 per complete Tier 2 result at GLM rates. Owner approved USD 150 on 2026-12-28. USD 0 spent."
+  },
+  {
+   "component": "CAIN-PS-G2",
+   "status": "NOT_IMPLEMENTED",
+   "evidence": null,
+   "note": "Demanded by Victory Amplification Phase 3. No code exists. The G1 rule is CAIN's existing archive search."
+  },
+  {
+   "component": "CAIN-META-SELECTOR / meta-selection engine",
+   "status": "NOT_IMPLEMENTED",
+   "evidence": null,
+   "note": "Demanded by Omega Phase 3 and Frontier Fusion section 6. No code exists."
+  },
+  {
+   "component": "evolutionary synthesis engine (ELITE-style)",
+   "status": "NOT_IMPLEMENTED",
+   "evidence": null,
+   "note": "Demanded by Omega Phase 3 and Frontier Fusion 5D. ELITE has no located repository, so there is nothing to reproduce from."
+  },
+  {
+   "component": "replay worlds / discovery policy (DREAM-RSI-style)",
+   "status": "NOT_IMPLEMENTED",
+   "evidence": null,
+   "note": "Demanded by Omega Phase 4 and Frontier Fusion 5C. google-research/dream-rsi is cloned and readable but no CAIN implementation exists."
+  },
+  {
+   "component": "executable knowledge library (AgentFactory-style)",
+   "status": "NOT_IMPLEMENTED",
+   "evidence": null,
+   "note": "Demanded by Omega Phase 6 and Frontier Fusion. No code exists."
+  },
+  {
+   "component": "CAIN-META-RSI-BENCH (tiers 0-9)",
+   "status": "NOT_IMPLEMENTED",
+   "evidence": null,
+   "note": "Demanded by Omega Phase 7 and Singularity Phase 8. No code exists. CAIN has one task family, not a tiered suite."
+  },
+  {
+   "component": "generational intelligence engine / generation graph",
+   "status": "NOT_IMPLEMENTED",
+   "evidence": null,
+   "note": "Demanded by Frontier Fusion section 9. No generation records exist for the parent-selection work."
+  },
+  {
+   "component": "unified RSI experiment interface (12 components)",
+   "status": "PARTIALLY_IMPLEMENTED",
+   "evidence": "bench/compare.py, bench2/compare2.py",
+   "note": "The arms already share one interface: add(program, score, cell, parent) and pick() -> (at, parent, mate), with a common mutation operator and an identical candidate budget. That is 3 of the 12 named components, for one task family only."
+  },
+  {
+   "component": "competitor adapters",
+   "status": "PARTIALLY_IMPLEMENTED",
+   "evidence": "bench/compare.py (OpenEvolve real database), bench2/compare2.py (HGM, RRSI)",
+   "note": "Three mechanisms run inside CAIN's harness. None of the competitor SYSTEMS has been executed."
+  },
+  {
+   "component": "cross-domain transfer experiments",
+   "status": "NOT_IMPLEMENTED",
+   "evidence": null,
+   "note": "Demanded repeatedly. CAIN has one task family (online bin packing, two worlds). There is no second domain to transfer to."
+  },
+  {
+   "component": "second-order / compounding experiments",
+   "status": "NOT_IMPLEMENTED",
+   "evidence": null,
+   "note": "Demanded as the central objective of four briefs. Prior CAIN campaigns measured this repeatedly and found no compounding; see the project's own negative results. Nothing new has been run."
+  },
+  {
+   "component": "continuous discovery pipeline",
+   "status": "NOT_IMPLEMENTED",
+   "evidence": null,
+   "note": "Demanded by Infinite Feed Phase 10 and Frontier Fusion 13. The census was a one-off manual pass."
+  },
+  {
+   "component": "MCPGate enforcement in this work",
+   "status": "NOT_IMPLEMENTED",
+   "evidence": null,
+   "note": "The benchmark runs as a plain process. No authorization gate is involved, because nothing here modifies CAIN."
+  },
+  {
+   "component": "RSI4S-Bench integration",
+   "status": "BLOCKED",
+   "evidence": null,
+   "note": "Paper only (arXiv 2612.10785), no located repository, and its catalog entry states it needs eight graphics cards."
+  },
+  {
+   "component": "FlashRSI / OpenRSI execution",
+   "status": "BLOCKED",
+   "evidence": null,
+   "note": "Cloned and readable. Needs model API keys and containers this machine does not have."
+  },
+  {
+   "component": "RSI-Compass Tier 2 run",
+   "status": "BLOCKED",
+   "evidence": null,
+   "note": "Needs a Hugging Face token, a model API key and a rented 24 GB graphics card. Money approved; credentials and hardware are not."
+  }
+ ]
+}

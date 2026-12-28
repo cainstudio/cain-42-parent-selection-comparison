@@ -1,0 +1,84 @@
+{
+ "tests": {
+  "T1": {
+   "against": "hgm",
+   "difference_points": -0.815,
+   "interval": [
+    -1.092,
+    -0.538
+   ],
+   "cain_better:worse": [
+    31,
+    9
+   ],
+   "p_corrected": 1e-05,
+   "verdict": "WIN"
+  },
+  "T2": {
+   "against": "hgm faithful",
+   "difference_points": -0.682,
+   "interval": [
+    -1.012,
+    -0.349
+   ],
+   "cain_better:worse": [
+    31,
+    9
+   ],
+   "p_corrected": 0.0003,
+   "verdict": "WIN"
+  },
+  "T3": {
+   "against": "rrsi",
+   "difference_points": -1.21,
+   "interval": [
+    -1.433,
+    -0.987
+   ],
+   "cain_better:worse": [
+    38,
+    2
+   ],
+   "p_corrected": 0.0,
+   "verdict": "WIN"
+  }
+ },
+ "waste_percent": {
+  "cain archive": {
+   "both": 3.188,
+   "uniform": 3.185,
+   "weibull": 3.191,
+   "seconds": 2.7
+  },
+  "greedy": {
+   "both": 3.426,
+   "uniform": 3.405,
+   "weibull": 3.446,
+   "seconds": 3.1
+  },
+  "random": {
+   "both": 3.318,
+   "uniform": 3.284,
+   "weibull": 3.352,
+   "seconds": 2.3
+  },
+  "hgm": {
+   "both": 4.004,
+   "uniform": 4.232,
+   "weibull": 3.775,
+   "seconds": 4.2
+  },
+  "hgm faithful": {
+   "both": 3.871,
+   "uniform": 3.899,
+   "weibull": 3.842,
+   "seconds": 4.2
+  },
+  "rrsi": {
+   "both": 4.398,
+   "uniform": 4.551,
+   "weibull": 4.245,
+   "seconds": 1.6
+  }
+ }
+}

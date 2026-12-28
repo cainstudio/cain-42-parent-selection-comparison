@@ -1,10 +1,35 @@
 # Whose way of choosing parents finds better programs?
 
-A frozen head-to-head between the parent-selection rules of **CAIN-42**, **OpenEvolve** and the **Darwin Gödel Machine**, on one optimisation task, with everything else held equal.
+Frozen head-to-head comparisons between the parent-selection rules of **CAIN-42** and five competing systems, on one optimisation task, with everything else held equal.
+
+**Two runs, seven preregistered tests, seven wins.** Run 1 (`bench/`, `run1/`) tested OpenEvolve and the Darwin Gödel Machine. Run 2 (`bench2/`, `run2/`) tested the two mechanisms a census of 30 RSI systems judged strongest: the **Huxley-Gödel Machine's** lineage rule at both of its settings, and **RRSI's** regularized acceptance rule. Run 1's plan, seeds and data were not touched when run 2 was designed.
+
+**The limit, stated once and stated first: in both runs CAIN cannot be told apart from a plain hill-climber or from fresh random formulas on this task.** It beats every sophisticated competitor rule and ties with the simplest possible baselines. Both runs are on the task family CAIN's archive was developed on. See [`bench2/RESULT2.md`](bench2/RESULT2.md).
+
+## Run 2: against the strongest ideas in the field
+
+| Test | CAIN against | Difference | 95% interval | better:worse | p (Holm) | Verdict |
+|---|---|---|---|---|---|---|
+| T1 | hgm (n_pseudo 10) | **−0.815** | [−1.09, −0.54] | 31:9 | 0.0000091 | **WIN** |
+| T2 | hgm faithful (n_pseudo 10000) | **−0.682** | [−1.02, −0.35] | 31:9 | 0.00030 | **WIN** |
+| T3 | rrsi | **−1.210** | [−1.43, −0.99] | 38:2 | 3.8e-11 | **WIN** |
+
+Both HGM settings were run so the result could not depend on which one we chose. Both lose.
+
+| Arm (run 2) | Waste % | | Side result, no verdict | p |
+|---|---|---|---|---|
+| **cain archive** | **3.188** | | cain vs greedy | 0.075, no difference found |
+| random | 3.318 | | cain vs random | 0.493, no difference found |
+| greedy | 3.426 | | | |
+| hgm faithful | 3.871 | | | |
+| hgm | 4.004 | | | |
+| rrsi | 4.398 | | | |
+
+## Run 1: against OpenEvolve and DGM
 
 **CAIN's rule beat all four competitor rules.** It did not beat a plain hill-climber, and it did not clearly beat random search either: on this task those two are indistinguishable from CAIN. Both facts are below, and the second is why the first should be read carefully.
 
-## The four preregistered tests
+### The four preregistered tests of run 1
 
 | Test | CAIN against | Difference | 95% interval | Tasks better:worse | p (Holm) | Verdict |
 |---|---|---|---|---|---|---|
@@ -44,10 +69,17 @@ Greedy and random were not among the four preregistered tests, so they get no ve
 - **One run.** 40 tasks x 2 worlds, seeds from 130,000,000. No repeat with fresh seeds yet.
 - **The OpenEvolve arms do not reproduce exactly from the same seed**, found during review of this run. Their database draws on state we do not control from the seed, so those two columns move a little between runs. The CAIN, DGM, greedy and random arms are deterministic. This is a reason to repeat the run before leaning on the exact OpenEvolve margins.
 
+## Research behind run 2
+[`research/`](research) holds the census that chose run 2's opponents: **30 RSI systems recorded, 27 cloned, 1.75 million lines of Python read statically, none executed.** It corrects five claims we had been given, names where this field is **ahead of CAIN** (breadth of benchmarks, lineage selection, anti-overfitting, replay), and includes an audit of which parts of CAIN exist as working software — **11 of 24 components are not implemented at all.**
+
 ## Reproduce it
-    sha256sum -c bench/FROZEN.sha256     # the plan and code were fixed before the run
-    python3 bench/compare.py out         # about 40 minutes on 2 cores
-    python3 bench/analyse.py out         # the tables above
+    sha256sum -c bench/FROZEN.sha256     # run 1: plan and code fixed before the run
+    python3 bench/compare.py out
+    python3 bench/analyse.py out
+
+    sha256sum -c bench2/FROZEN2.sha256   # run 2: the same, 723 seconds on 2 cores
+    python3 bench2/compare2.py out2
+    python3 bench2/analyse2.py out2
 
 `run1/rows.jsonl` holds all 560 measured rows, one per arm per task per world. `RESULTS.json` is the analysis output.
 
