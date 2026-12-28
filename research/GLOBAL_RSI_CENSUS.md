@@ -27,7 +27,8 @@ Phase 1 of Singularity-2027. **30 systems recorded, 27 cloned and inspected, 1,7
 | HGM: judges by clade metaproductivity | the brief | real, under other names: `get_decendant_evals` pools a node's whole subtree, `mean_utility` returns infinity for an unevaluated node, and `hgm.py:377` takes an argmax | **confirmed in code** |
 | RRSI: regularization against overfitting | the brief | real: `cost_rule` in `rrsi/selection.py:81` | **confirmed in code** |
 | RRSI: accepted at ICLR 2027 | the brief | the README does say "ICLR 2027" and "accepted" | **repeats the repository's own claim; we did not verify it with ICLR** |
-| RSI4S-Bench, AgentDevel, ELITE have repositories | the brief | **no repository found from either catalog.** All three are arXiv papers only | **corrected: paper only** |
+| RSI4S-Bench, AgentDevel, ELITE have repositories | the brief | **AgentDevel and ELITE: no repository found.** Searched both catalogs and GitHub search; arXiv papers only | **corrected: paper only** |
+| ~~RSI4S-Bench is a paper only~~ | **our own census, 28 Dec, wrong** | **RSI4S does have a repository: `PKU-YuanGroup/RSI4S`, commit `8f188e47`, 25,097 lines of Python in 426 files, MIT, pushed 2026-12-23.** We wrote "no repository found" when what we had checked was that it was not in either awesome-list catalog. The repository was never searched for directly. | **our error, corrected 28 Dec** |
 | Dream-RSI is `google-research/dream-rsi` | the brief | correct. A second repository, `zhengkid/Dream-RSI`, also exists and holds **no Python at all** | **confirmed, with a near-duplicate to avoid** |
 
 **Three systems in the brief have no code, and two more have a repository with an empty tree** (`live-swe-agent`: 8 files, 0 lines of Python; `Alita`: 9 files, 0 lines). Building a comparison against those is not possible today.
