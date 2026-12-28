@@ -1,0 +1,27 @@
+{
+ "tests": {
+  "T1 vs WSPT": {
+   "difference": 59.233,
+   "interval": [
+    55.65,
+    62.71
+   ],
+   "p_corrected": 0.0
+  },
+  "T2 vs best fit mapped": {
+   "difference": 2.5,
+   "interval": [
+    2.2,
+    2.8
+   ],
+   "p_corrected": 0.0
+  }
+ },
+ "means": {
+  "wspt": 100.0,
+  "best_fit_mapped": 156.732,
+  "carried": 159.233,
+  "champion_median": 245.017,
+  "best_of_160_on_scheduling_selection_biased": 98.304
+ }
+}

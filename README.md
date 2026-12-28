@@ -6,6 +6,21 @@ Frozen head-to-head comparisons between the parent-selection rules of **CAIN-42*
 
 **The limit, stated once and stated first: in both runs CAIN cannot be told apart from a plain hill-climber or from fresh random formulas on this task.** It beats every sophisticated competitor rule and ties with the simplest possible baselines. Both runs are on the task family CAIN's archive was developed on. See [`bench2/RESULT2.md`](bench2/RESULT2.md).
 
+## Then we tested whether any of it travels, and it does not
+
+A second task family was built -- single-machine weighted-tardiness scheduling, a different decision, different variables, different objective, different evaluator ([`family2/FAMILY2.md`](family2/FAMILY2.md)). The formulas CAIN discovered on packing were then scored there.
+
+**Nothing transferred.** Before the experiment could even run, the basic finding: a packing formula **cannot be evaluated on scheduling at all**, because the variables do not exist in the other domain. Under a mapping supplied by hand, both planned tests are losses on **0 of 20 tasks**:
+
+| Test | CAIN's carried formula against | Difference | p (Holm) | Verdict |
+|---|---|---|---|---|
+| T1 | WSPT, the baseline rule | **+59.23** | 0.0000038 | **transfer HURT** |
+| T2 | the formula its own search started from | **+2.50** | 0.0000038 | **transfer HURT** |
+
+**93.0 percent of the 6,400 champion-task scores are worse than the baseline**, and the carried champion is worse than the formula the packing search began from. CAIN's discoveries are specialised to the point of being actively harmful elsewhere. Full result: [`transfer/RESULT5.md`](transfer/RESULT5.md).
+
+This does not retract the seven wins. Those measured **which parent rule searches better**; this measured **whether what it finds travels**. A rule can search better while its output stays local, and that appears to be what CAIN is. Whether the rule itself transfers is a separate, unfinished experiment.
+
 ## Run 2: against the strongest ideas in the field
 
 | Test | CAIN against | Difference | 95% interval | better:worse | p (Holm) | Verdict |
