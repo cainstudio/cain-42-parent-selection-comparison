@@ -1,12 +1,36 @@
-# Whose way of choosing parents finds better programs?
+# CAIN-42 beat five competing parent-selection rules on one problem, and the advantage did not generalise
 
-Frozen head-to-head comparisons between the parent-selection rules of **CAIN-42** and five competing systems, on one optimisation task, with everything else held equal.
+Frozen head-to-head comparisons between the parent-selection rules of **CAIN-42** and five competing systems, under matched budgets with everything else held equal.
 
-**Two runs, seven preregistered tests, seven wins.** Run 1 (`bench/`, `run1/`) tested OpenEvolve and the Darwin Gödel Machine. Run 2 (`bench2/`, `run2/`) tested the two mechanisms a census of 30 RSI systems judged strongest: the **Huxley-Gödel Machine's** lineage rule at both of its settings, and **RRSI's** regularized acceptance rule. Run 1's plan, seeds and data were not touched when run 2 was designed.
+**On bin packing: seven preregistered tests, seven wins.** Run 1 (`bench/`, `run1/`) tested OpenEvolve and the Darwin Gödel Machine; run 2 (`bench2/`, `run2/`) tested the two mechanisms a census of 30 RSI systems judged strongest -- the **Huxley-Gödel Machine's** lineage rule at both settings and **RRSI's** regularized acceptance rule.
+
+**On a second problem: one of seven, and CAIN finishes sixth of ten arms.** Run 4 (`family2/`, `run4/`) repeated all seven tests on weighted-tardiness scheduling, a domain no arm was tuned on. **The advantage is specific to bin packing.**
+
+**And what CAIN discovers does not travel at all.** Run 5 (`transfer/`, `run5/`) scored its packing formulas on scheduling: worse than the baseline on 0 of 20 tasks, and worse than the formula its own search started from.
+
+Both negative runs were preregistered with their falsification conditions written down first, and `PLAN4.md` named the failure as the more likely outcome **before** the run. Runs 1 and 2 are not retracted; their plans, seeds and data are untouched. The measurements were right. The generalisation would have been wrong.
 
 **The limit, stated once and stated first: in both runs CAIN cannot be told apart from a plain hill-climber or from fresh random formulas on this task.** It beats every sophisticated competitor rule and ties with the simplest possible baselines. Both runs are on the task family CAIN's archive was developed on. See [`bench2/RESULT2.md`](bench2/RESULT2.md).
 
-## Then we tested whether any of it travels, and it does not
+## Run 4: the same seven tests in a second domain
+
+| Test | CAIN against | Difference | p (Holm) | Verdict |
+|---|---|---|---|---|
+| T1 | openevolve | +1.61 | 0.52 | INCONCLUSIVE |
+| T2 | openevolve cells | −2.79 | 0.086 | INCONCLUSIVE |
+| **T3** | **dgm** | **−2.81** | **0.045** | **WIN** |
+| T4 | dgm rescaled | −5.75 | 0.064 | INCONCLUSIVE |
+| T5 | hgm | **+2.48** | 0.23 | INCONCLUSIVE |
+| T6 | hgm faithful | **+3.98** | 0.086 | INCONCLUSIVE |
+| T7 | rrsi | **+3.46** | 0.098 | INCONCLUSIVE |
+
+Lower is better, so a plus sign means CAIN is worse. **On three tests the sign reversed.** Uncorrected, T6 against HGM is p = 0.017 and T7 against RRSI is p = 0.033 -- losses, had they been the only tests run. They are inconclusive only because the plan demanded correction across all seven.
+
+**CAIN ranks sixth of ten here** (68.40 percent of the baseline rule), behind hgm faithful (64.41), rrsi (64.94), hgm (65.92), openevolve (66.79) and a plain hill-climber (67.66). In run 2 CAIN was first and those three were fourth to sixth. Full result: [`family2/RESULT4.md`](family2/RESULT4.md).
+
+Six of seven are **inconclusive, not losses** -- 20 tasks in two worlds cannot separate these arms. The honest statement is that **no advantage was shown here**, not that CAIN is worse. CAIN does still beat fresh random formulas decisively (−9.76, p = 3.8e-06), and is level with the hill-climber, as in every run.
+
+## And what it discovers does not travel either
 
 A second task family was built -- single-machine weighted-tardiness scheduling, a different decision, different variables, different objective, different evaluator ([`family2/FAMILY2.md`](family2/FAMILY2.md)). The formulas CAIN discovered on packing were then scored there.
 

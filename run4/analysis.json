@@ -1,0 +1,154 @@
+{
+ "tests": {
+  "T1": {
+   "against": "openevolve",
+   "difference_points": 1.608,
+   "interval": [
+    -1.466,
+    4.772
+   ],
+   "cain_better:worse": [
+    9,
+    11
+   ],
+   "p_corrected": 0.52167,
+   "verdict": "INCONCLUSIVE"
+  },
+  "T2": {
+   "against": "openevolve cells",
+   "difference_points": -2.79,
+   "interval": [
+    -5.119,
+    -0.056
+   ],
+   "cain_better:worse": [
+    17,
+    3
+   ],
+   "p_corrected": 0.08594,
+   "verdict": "INCONCLUSIVE"
+  },
+  "T3": {
+   "against": "dgm",
+   "difference_points": -2.815,
+   "interval": [
+    -4.918,
+    -0.887
+   ],
+   "cain_better:worse": [
+    15,
+    5
+   ],
+   "p_corrected": 0.04473,
+   "verdict": "WIN"
+  },
+  "T4": {
+   "against": "dgm rescaled",
+   "difference_points": -5.745,
+   "interval": [
+    -9.513,
+    -2.055
+   ],
+   "cain_better:worse": [
+    14,
+    6
+   ],
+   "p_corrected": 0.06413,
+   "verdict": "INCONCLUSIVE"
+  },
+  "T5": {
+   "against": "hgm",
+   "difference_points": 2.482,
+   "interval": [
+    0.245,
+    4.902
+   ],
+   "cain_better:worse": [
+    8,
+    12
+   ],
+   "p_corrected": 0.22797,
+   "verdict": "INCONCLUSIVE"
+  },
+  "T6": {
+   "against": "hgm faithful",
+   "difference_points": 3.985,
+   "interval": [
+    1.049,
+    6.944
+   ],
+   "cain_better:worse": [
+    4,
+    16
+   ],
+   "p_corrected": 0.08591,
+   "verdict": "INCONCLUSIVE"
+  },
+  "T7": {
+   "against": "rrsi",
+   "difference_points": 3.456,
+   "interval": [
+    0.705,
+    6.298
+   ],
+   "cain_better:worse": [
+    6,
+    14
+   ],
+   "p_corrected": 0.0983,
+   "verdict": "INCONCLUSIVE"
+  }
+ },
+ "percent_of_WSPT": {
+  "cain archive": {
+   "both": 68.399,
+   "medium": 50.349,
+   "tight": 86.449
+  },
+  "greedy": {
+   "both": 67.66,
+   "medium": 48.408,
+   "tight": 86.913
+  },
+  "random": {
+   "both": 78.162,
+   "medium": 60.422,
+   "tight": 95.903
+  },
+  "hgm": {
+   "both": 65.917,
+   "medium": 46.202,
+   "tight": 85.632
+  },
+  "hgm faithful": {
+   "both": 64.414,
+   "medium": 43.531,
+   "tight": 85.297
+  },
+  "rrsi": {
+   "both": 64.943,
+   "medium": 44.68,
+   "tight": 85.206
+  },
+  "dgm": {
+   "both": 71.214,
+   "medium": 52.868,
+   "tight": 89.56
+  },
+  "dgm rescaled": {
+   "both": 74.143,
+   "medium": 55.169,
+   "tight": 93.118
+  },
+  "openevolve": {
+   "both": 66.79,
+   "medium": 47.583,
+   "tight": 85.997
+  },
+  "openevolve cells": {
+   "both": 71.189,
+   "medium": 53.307,
+   "tight": 89.071
+  }
+ }
+}
