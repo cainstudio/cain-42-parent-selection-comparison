@@ -108,6 +108,23 @@ Greedy and random were not among the four preregistered tests, so they get no ve
 - **One run.** 40 tasks x 2 worlds, seeds from 130,000,000. No repeat with fresh seeds yet.
 - **The OpenEvolve arms do not reproduce exactly from the same seed**, found during review of this run. Their database draws on state we do not control from the seed, so those two columns move a little between runs. The CAIN, DGM, greedy and random arms are deterministic. This is a reason to repeat the run before leaning on the exact OpenEvolve margins.
 
+## Capability baseline: what this system is not
+
+[`D28_ENVIRONMENT_INTERACTION_BASELINE.json`](D28_ENVIRONMENT_INTERACTION_BASELINE.json) --
+sixteen capabilities, each status checked against the code rather than asserted from documentation,
+each entry naming how it was checked. **Twelve are NOT_AVAILABLE.** No planner, no agent
+orchestration, no browser or computer use, no vision, no simulator, no robotics, no state
+estimation, no world model, no reinforcement learning, no action authorization, and **no network
+access from the code at all**.
+
+The software that produced **every** result in this repository is **384 lines** across three task
+families (`search.py` 97, `archive.py` 51, `pack.c` 11, `schedule.py` 64, `anyfamily.py` 54,
+`knapsack.py` 107). It was 277 lines before the knapsack family was added on 2026-12-29.
+
+That inventory is published because it is the finding, not a gap in the write-up. The verified
+absence of any model or network call is also what makes the numbers meaningful: **once a run starts
+there is no language model in the loop, so every published score is the software alone.**
+
 ## Replicate this — we have had no independent replication
 
 **Independent scientific replications: 0.** Three signed verifications exist (a paid review,
