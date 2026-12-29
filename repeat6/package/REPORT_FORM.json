@@ -1,0 +1,22 @@
+{
+ "claim": "run 6: CAIN's parent rule gives less waste than five other rules, seven of seven tests",
+ "evaluator": "name or pseudonym",
+ "date": "YYYY-MM-DD",
+ "ties": {
+  "works_for_or_with_the_project": null,
+  "paid_or_rewarded_by_the_project": null,
+  "asked_or_arranged_by_the_project": null,
+  "family_or_friend_of_the_owner": null,
+  "helped_by_the_project_during_the_work": null
+ },
+ "own": {
+  "ran_on_own_machine": null,
+  "own_analysis_code": null,
+  "designed_or_reviewed_the_method": null
+ },
+ "package_sha256": "hash of SHA256SUMS",
+ "changed_anything": "what, or nothing",
+ "files": {"name of an attached file": "its sha256"},
+ "outcome": "AGREES | PARTLY AGREES | DOES NOT CONFIRM | CONTRADICTS",
+ "notes": ""
+}

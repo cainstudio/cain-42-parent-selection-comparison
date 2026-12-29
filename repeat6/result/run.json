@@ -1,0 +1,36 @@
+{
+ "base": 310000000,
+ "tasks": 40,
+ "arms": [
+  "cain archive",
+  "greedy",
+  "random",
+  "hgm",
+  "hgm faithful",
+  "rrsi",
+  "dgm",
+  "dgm rescaled",
+  "openevolve",
+  "openevolve cells",
+  "cain rule, cell mate",
+  "cain rule, any mate",
+  "hgm, cell mate",
+  "hgm faithful, cell mate",
+  "rrsi, cell mate",
+  "dgm, cell mate",
+  "dgm rescaled, cell mate"
+ ],
+ "worlds": [
+  "many small",
+  "two sizes",
+  "uniform, smaller bins",
+  "weibull, larger bins"
+ ],
+ "package": "0e8ce0dfdbb6b739d39f22251ad31ab4576c79526acbb494012cc961c38fc4a7",
+ "python": "3.12.16",
+ "numpy": "2.3.3",
+ "scipy": "1.16.2",
+ "gcc": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0",
+ "system": "Linux-7.0.0-44-generic-x86_64-with-glibc2.36",
+ "machine": "x86_64"
+}

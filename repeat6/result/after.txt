@@ -1,0 +1,46 @@
+CAIN minus other, mean of four families, p not corrected:
+  openevolve                                           -0.272 [-0.347, -0.193]  better:worse 34:6  p 0.00000
+  openevolve cells                                     -0.232 [-0.302, -0.161]  better:worse 33:7  p 0.00000
+  dgm                                                  -0.218 [-0.289, -0.146]  better:worse 33:7  p 0.00000
+  dgm rescaled                                         -0.265 [-0.329, -0.202]  better:worse 36:4  p 0.00000
+  hgm                                                  -0.248 [-0.311, -0.181]  better:worse 34:6  p 0.00000
+  hgm faithful                                         -0.233 [-0.299, -0.167]  better:worse 32:8  p 0.00000
+  rrsi                                                 -0.357 [-0.403, -0.305]  better:worse 39:1  p 0.00000
+  greedy                                               -0.117 [-0.185, -0.048]  better:worse 27:13  p 0.00465
+  random                                               -0.141 [-0.214, -0.067]  better:worse 29:11  p 0.00084
+Same rule with CAIN's mate rule minus without:
+  dgm                                                  -0.028 [-0.100, +0.043]  better:worse 21:19  p 0.60851
+  dgm rescaled                                         -0.050 [-0.109, +0.009]  better:worse 24:16  p 0.11185
+  hgm                                                  -0.026 [-0.097, +0.047]  better:worse 23:17  p 0.40494
+  hgm faithful                                         -0.089 [-0.175, +0.002]  better:worse 24:15  p 0.06753
+  rrsi                                                 -0.009 [-0.028, +0.012]  better:worse 13:8  p 0.28910
+  cain rule, cell mate - any mate                      -0.034 [-0.128, +0.059]  better:worse 21:19  p 0.58081
+Greedy and random minus the other systems' rules:
+  greedy - openevolve                                  -0.155 [-0.241, -0.069]  better:worse 27:13  p 0.00196
+  greedy - openevolve cells                            -0.115 [-0.201, -0.032]  better:worse 24:16  p 0.06218
+  greedy - dgm                                         -0.102 [-0.189, -0.015]  better:worse 21:19  p 0.04510
+  greedy - dgm rescaled                                -0.149 [-0.227, -0.068]  better:worse 29:11  p 0.00076
+  greedy - hgm                                         -0.131 [-0.215, -0.048]  better:worse 26:13  p 0.00549
+  greedy - hgm faithful                                -0.116 [-0.195, -0.033]  better:worse 27:12  p 0.00769
+  greedy - rrsi                                        -0.240 [-0.307, -0.171]  better:worse 31:7  p 0.00000
+  random - openevolve                                  -0.131 [-0.210, -0.052]  better:worse 28:12  p 0.00444
+  random - openevolve cells                            -0.091 [-0.169, -0.014]  better:worse 25:15  p 0.03685
+  random - dgm                                         -0.077 [-0.144, -0.009]  better:worse 24:16  p 0.05481
+  random - dgm rescaled                                -0.124 [-0.196, -0.050]  better:worse 24:16  p 0.00336
+  random - hgm                                         -0.107 [-0.174, -0.041]  better:worse 29:11  p 0.00369
+  random - hgm faithful                                -0.091 [-0.159, -0.022]  better:worse 28:12  p 0.00826
+  random - rrsi                                        -0.215 [-0.274, -0.158]  better:worse 35:5  p 0.00000
+Family by family, mean waste in percent, best first:
+  many small: cain rule, any mate 0.495, cain archive 0.507, cain rule, cell mate 0.526, random 0.565 | CAIN place 2 of 17
+  two sizes: greedy 8.664, cain rule, cell mate 8.676, cain archive 8.684, dgm rescaled, cell mate 8.685 | CAIN place 3 of 17
+  uniform, smaller bins: cain archive 3.400, cain rule, cell mate 3.412, random 3.470, cain rule, any mate 3.479 | CAIN place 1 of 17
+  weibull, larger bins: cain archive 1.448, cain rule, cell mate 1.504, cain rule, any mate 1.576, greedy 1.731 | CAIN place 1 of 17
+CAIN minus greedy and random, family by family:
+  many small: greedy                                   -0.122 [-0.228, -0.011]  better:worse 25:11  p 0.03666
+  many small: random                                   -0.058 [-0.167, +0.055]  better:worse 27:13  p 0.17435
+  two sizes: greedy                                    +0.020 [-0.015, +0.057]  better:worse 11:16  p 0.31295
+  two sizes: random                                    -0.007 [-0.029, +0.016]  better:worse 16:11  p 0.42788
+  uniform, smaller bins: greedy                        -0.082 [-0.155, -0.009]  better:worse 23:10  p 0.02167
+  uniform, smaller bins: random                        -0.070 [-0.139, -0.005]  better:worse 24:11  p 0.03904
+  weibull, larger bins: greedy                         -0.283 [-0.536, -0.024]  better:worse 20:16  p 0.06839
+  weibull, larger bins: random                         -0.431 [-0.662, -0.196]  better:worse 28:10  p 0.00107
