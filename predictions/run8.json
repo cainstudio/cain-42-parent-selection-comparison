@@ -1,0 +1,10 @@
+{
+ "recorded_at": "2026-12-29T03:37:50Z",
+ "before_any_score": true,
+ "event": "the test comes out SUPPORTED as defined in PLAN8.md",
+ "owner_percent": {"T1": 60, "T2": 40, "T3": 50, "T4": 30, "T5": 70},
+ "agent_percent": {"T1": 55, "T2": 50, "T3": 35, "T4": 45, "T5": 50},
+ "average_percent": {"T1": 57.5, "T2": 45, "T3": 42.5, "T4": 37.5, "T5": 60},
+ "scoring": "mean squared error (Brier score); lower is better; always saying 50 gives 0.25",
+ "notes": ["The owner's numbers are identical to the example the agent gave in its question. They may not be an independent judgement.", "The agent's numbers were public and had appeared in the chat before.", "Exploratory; five predictions show nothing on their own."]
+}

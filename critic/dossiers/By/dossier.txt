@@ -1,0 +1,491 @@
+===== FILE: PLAN4.md =====
+# Plan 4: does CAIN's parent rule still win in a second domain?
+Written 28 December 2026, **before the run**. Runs 1, 2 and the scheduling family's room scan are not touched.
+
+## The question
+Runs 1 and 2 gave CAIN's archive seven wins out of seven against five competitor parent rules -- on online bin packing, the only domain CAIN has ever had. **This run asks the same seven questions in a different domain.** If the wins are a property of CAIN's way of choosing parents, they should appear here too. If they were a property of bin packing, they should not.
+
+## The domain
+Single-machine scheduling to minimise total weighted tardiness, built and checked in `FAMILY2.md`: different decision, variables, objective and evaluator from packing. **Worlds: medium and tight**, chosen in FAMILY2.md on a room scan **before any arm was compared**, with the two excluded worlds and their numbers recorded there.
+
+Score: total weighted tardiness as a percentage of what WSPT achieves on the same instances. **100 means no better than WSPT**, every arm's starting formula. Lower is better. Training instances 8 x 20 jobs; the reported score is on **40 x 20 held-out instances** drawn with a different seed.
+
+## The arms
+The same ten as runs 1 to 3. The five competitor rules are **imported from `bench3/compare3.py`**, not retyped, so they are the same code that ran on packing. CAIN's three arms use `anyfamily.search_on`, which is `search.py`'s own `search()` with the family's measure supplied; it is checked to reproduce `search.search()` **exactly** on the home family (12 comparisons, 0 mismatches). Same mutation operators, same size limit of 32, **1,000 measured candidates each**.
+
+## Tasks and seeds
+20 tasks in each of the two worlds, **seeds from 160,000,000** -- new, never used in any earlier run or in the room scan (which used 900,001 to 900,003).
+
+## Main tests
+Two-sided, on the mean over the two worlds per task, 20 pairs, Wilcoxon signed-rank, **Holm over all seven**, alpha 0.05, 95% bootstrap intervals (10,000 draws, seed 1).
+
+T1 openevolve · T2 openevolve cells · T3 dgm · T4 dgm rescaled · T5 hgm · T6 hgm faithful · T7 rrsi
+
+Verdicts: WIN if corrected p < 0.05 and CAIN is lower, **LOSS if corrected p < 0.05 and CAIN is higher**, otherwise INCONCLUSIVE.
+
+**Side results, no verdict:** each world alone, greedy, random, formula size.
+
+## Stated before the run
+- **If all seven are WIN again, CAIN's parent rule is better in two different domains** -- a far stronger claim than runs 1 and 2 support on their own, and still not a claim about recursive self-improvement.
+- **If the wins do not reappear, runs 1 and 2 measured bin packing, not CAIN's rule.** That is the more likely outcome in our judgement and it will be published as the headline.
+- **If CAIN loses here, that is the result.** A loss in a second domain is more informative than seven wins in one.
+
+## What this still cannot show
+Two domains, both greedy construction heuristics over small formulas, both scored by deterministic evaluators with no language model. The competitor rules are our reimplementations, not their systems. Nothing here touches recursive or second-order self-improvement. Independent external replications: 0.
+
+===== FILE: compare4.py =====
+"""python3 compare4.py OUT      Plan: PLAN4.md. The ten arms on the scheduling family.
+
+The five competitor rules are IMPORTED from bench3/compare3.py, not retyped, so they are the
+same code that ran on bin packing. CAIN's three arms use anyfamily.search_on, which is
+search.py's own search() with the family's measure supplied and is checked to reproduce it
+exactly on the home family.
+"""
+import json, os, random, sys, time
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE / "engines"), str(HERE.parent / "bench3"),
+                str(HERE.parent / "competitors/algorithmicsuperintelligence_openevolve")]
+import search as S
+import schedule
+from anyfamily import search_on
+from archive import sha
+from compare3 import DGM, OpenEvolve, HGM, RRSI          # the identical competitor rules
+
+schedule.install()
+assert S.LEAF == schedule.LEAF, "mutation is still using the packing leaves"
+
+E = lambda k, d: int(os.environ.get(k, d))
+TASKS, WORKERS, BASE, BUDGET = E("TASKS", 20), E("WORKERS", 2), E("BASE", 160_000_000), E("BUDGET", 1000)
+FAMILIES = ["medium", "tight"]            # chosen in FAMILY2.md before any arm was compared
+TRAIN, HELD = (8, 20), (40, 20)           # instances, jobs
+START = schedule.WSPT
+
+RULES = {"hgm": lambda s: HGM(s, 10), "hgm faithful": lambda s: HGM(s, 10000), "rrsi": RRSI,
+         "dgm": lambda s: DGM(s, False), "dgm rescaled": lambda s: DGM(s, True),
+         "openevolve": lambda s: OpenEvolve(s, False), "openevolve cells": lambda s: OpenEvolve(s, True)}
+CAIN = {"cain archive": "archive", "greedy": "greedy", "random": "random"}
+ARMS = (*CAIN, *RULES)
+
+
+def outside(arm, world, seed):
+    """A competitor rule choosing parents. Mutation, size limit and budget are CAIN's own."""
+    r, m, rule = random.Random(f"{seed}/{arm}"), schedule.Jobs(world, seed, *TRAIN), RULES[arm](seed)
+    seen = {sha(START)}
+    q, cell, _ = m(START); rule.add(START, q, cell, None); best = (q, START)
+    while m.calls < BUDGET:
+        node, parent, mate = rule.pick()
+        p, _ = S.change(parent, r, S.IMPROVER, mate)
+        if S.size(p) > 32 or sha(p) in seen: continue
+        seen.add(sha(p)); q, cell, _ = m(p); rule.add(p, q, cell, node)
+        best = min(best, (q, p), key=lambda x: x[0])
+    return best[1], best[0], m.calls
+
+
+def one(job):
+    n, world, arm = job
+    seed = BASE + n
+    if arm in CAIN:
+        a = search_on(CAIN[arm], schedule.Jobs(world, seed, *TRAIN), START, seed, BUDGET)
+        p, q, calls = a.entries[a.best]["program"], a.entries[a.best]["train"], a.calls
+    else:
+        p, q, calls = outside(arm, world, seed)
+    return {"task": n, "world": world, "arm": arm,
+            "hidden": schedule.Jobs(world, S.HOLD + seed, *HELD)(p)[0],
+            "train": q, "measured": calls, "program": p, "size": S.size(p)}
+
+
+if __name__ == "__main__":
+    o = Path(sys.argv[1]); o.mkdir(parents=True, exist_ok=False); t = time.time()
+    with ProcessPoolExecutor(WORKERS) as pool, open(o / "rows.jsonl", "w") as f:
+        for k, x in enumerate(pool.map(one, [(n, w, a) for n in range(TASKS) for w in FAMILIES for a in ARMS]), 1):
+            f.write(json.dumps(x) + "\n"); f.flush()
+    print("rows", k, "seconds", round(time.time() - t), "complete")
+
+===== FILE: analyse4.py =====
+"""python3 analyse4.py OUT      Plan: PLAN4.md. Seven planned tests on the scheduling family, Holm over seven."""
+import json, sys
+import numpy as np
+from scipy.stats import wilcoxon
+R = [json.loads(l) for l in open(sys.argv[1] + "/rows.jsonl")]; arms = list(dict.fromkeys(x["arm"] for x in R)); tasks = sorted({x["task"] for x in R}); worlds = sorted({x["world"] for x in R})
+v = {(x["arm"], x["world"], x["task"]): 100 * x["hidden"] for x in R}; assert len(v) == len(R) == len(arms) * len(tasks) * len(worlds) and {x["measured"] for x in R} == {1000}
+col = lambda a, ws=worlds: np.array([np.mean([v[a, w, t] for w in ws]) for t in tasks])
+def ci(d): r = np.random.default_rng(1); m = d[r.integers(0, len(d), (10000, len(d)))].mean(1); return [round(float(x), 3) for x in np.quantile(m, (.025, .975))]
+T = {"T1": "openevolve", "T2": "openevolve cells", "T3": "dgm", "T4": "dgm rescaled", "T5": "hgm", "T6": "hgm faithful", "T7": "rrsi"}; d = {k: col("cain archive") - col(a) for k, a in T.items()}; p = {k: float(wilcoxon(x).pvalue) for k, x in d.items()}; holm = {}; top = 0
+for i, k in enumerate(sorted(p, key=p.get)): top = max(top, min(1, (7 - i) * p[k])); holm[k] = top
+out = {"tests": {k: {"against": T[k], "difference_points": round(float(d[k].mean()), 3), "interval": ci(d[k]), "cain_better:worse": [int((d[k] < 0).sum()), int((d[k] > 0).sum())], "p_corrected": round(holm[k], 5), "verdict": "INCONCLUSIVE" if holm[k] >= .05 else "WIN" if d[k].mean() < 0 else "LOSS"} for k in T},
+       "percent_of_WSPT": {a: {"both": round(float(col(a).mean()), 3), **{w: round(float(col(a, [w]).mean()), 3) for w in worlds}} for a in arms}}
+print(json.dumps(out, indent=1)); open(sys.argv[1] + "/analysis.json", "w").write(json.dumps(out, indent=1) + "\n")
+
+===== FILE: bench3/compare3.py =====
+# from bench3/compare3.py; only the parts that compare4.py imports are shown
+import json, logging, math, random, uuid
+import numpy as np
+import search as S
+
+def ops(p):
+    """Every operator name in a formula, the 'components' RRSI counts for novelty."""
+    out = [p[0]]
+    for a in p[1:]:
+        if isinstance(a, list): out += ops(a)
+    return out
+
+class HGM:
+    """Huxley-Godel Machine, metauto-ai/HGM at 013872d. A parent is scored by its whole subtree, not by itself:
+    tree.py:45 get_pseudo_decendant_evals, :49 get_decendant_evals, :61 mean_utility, hgm.py:360 TS_sample, :377 argmax.
+    Utility here is the score 1/(1+q), in (0,1]. n_pseudo is their config default 10000 unless set lower; see PLAN2.md.
+    Only the sum and the count of a node's pooled evaluations reach the Beta posterior, so neither the pseudo-count
+    nor the subtree is ever built as a list: the pseudo part contributes u * n_pseudo to the sum and n_pseudo to the
+    count, and each node carries a running sum and count over its strict descendants, updated along the parent chain
+    as children arrive. This is arithmetically the same as pooling the lists and is checked against that version."""
+    def __init__(s, seed, n_pseudo):
+        s.rng = np.random.default_rng(seed); s.r = random.Random(seed); s.n_pseudo = n_pseudo
+        s.u, s.up = [], []                                    # utility per node, parent per node
+        s.ds, s.dc, s.progs = [], [], []                      # strict-descendant sum and count per node
+    def add(s, p, q, cell, parent):
+        s.u.append(1 / (1 + q)); s.up.append(parent); s.ds.append(0.0); s.dc.append(0); s.progs.append(p)
+        u, a = s.u[-1], parent
+        while a is not None: s.ds[a] += u; s.dc[a] += 1; a = s.up[a]       # the new node joins every ancestor's subtree
+    def _pooled(s, n):
+        k = s.n_pseudo if s.n_pseudo > 1 else 1                            # tree.py:45: one eval here, so the mean is u
+        return s.u[n] * k + s.ds[n], k + s.dc[n]
+    def pick(s):
+        nodes = [i for i in range(len(s.u)) if s.u[i] > 0]                 # finite and positive, hgm.py:388
+        tot = [s._pooled(i) for i in nodes]
+        a = np.array([1 + x for x, _ in tot]); b = np.array([1 + c - x for x, c in tot])
+        n = nodes[int(np.argmax(s.rng.beta(a, b)))]                        # Thompson sample, then argmax
+        return n, s.progs[n], s.r.choice(s.progs)
+
+class RRSI:
+    """Regularized RSI, google-research/rrsi at 59cfe48, rrsi/selection.py:81 cost_rule and :97 judge, at its config defaults.
+    An incumbent is replaced only when the candidate clears a noise floor and a cost budget, or wins on a shaped score with a novelty term."""
+    B0, B1, WS, WC, WN, DELTA = 0.10, 40.0, 100.0, 15.0, 0.5, 0.0          # config.py:70-74; delta 0: our scoring is deterministic
+    def __init__(s, seed, _=None):
+        s.r = random.Random(seed); s.inc = None; s.seen = {}; s.progs = []; s.at = 0
+    def add(s, p, q, cell, parent):
+        s.progs.append(p); i = len(s.progs) - 1
+        Sc, C = 1 / (1 + q), S.size(p)
+        if s.inc is None:
+            s.inc, s.at = (Sc, C), i
+            for o in ops(p): s.seen[o] = s.seen.get(o, 0) + 1
+            return
+        dS = Sc - s.inc[0]; dC = (C - s.inc[1]) / s.inc[1] if s.inc[1] else 0.0
+        nov = sum(1 for o in set(ops(p)) if o not in s.seen)
+        if Sc < s.inc[0] - s.DELTA: ok = False                             # below the noise-adjusted floor
+        elif dS > s.DELTA: ok = dC <= s.B0 + s.B1 * dS                      # cost budget grows with the gain
+        else: ok = s.WS * dS - s.WC * dC + s.WN * nov > 0                   # shaped score
+        if ok:
+            s.inc, s.at = (Sc, C), i
+            for o in ops(p): s.seen[o] = s.seen.get(o, 0) + 1
+    def pick(s): return s.at, s.progs[s.at], s.r.choice(s.progs)
+
+class DGM:
+    """Parent rule of jennyzzt/dgm at a565fd2d, DGM_outer.py, its defaults: score_child_prop and keep_all. The original reads its scores
+    from disk after agent runs; the formula is written again here. Its scores are shares of solved tasks, 0 to 1. `rescaled` spreads ours over 0 to 1."""
+    def __init__(s, seed, rescaled): s.r, s.rescaled, s.items = random.Random(seed), rescaled, []
+    def add(s, p, q, cell, parent):
+        s.items.append([p, 1 / (1 + q), 0])
+        if parent is not None: s.items[parent][2] += 1
+    def pick(s):
+        v = [x[1] for x in s.items]; lo, hi = min(v), max(v)
+        if s.rescaled: v = [(x - lo) / (hi - lo) if hi > lo else .5 for x in v]
+        w = [1 / (1 + math.exp(-10 * (x - .5))) / (1 + i[2]) for x, i in zip(v, s.items)]
+        n = s.r.choices(range(len(w)), w)[0]; return n, s.items[n][0], s.r.choice(s.items)[0]
+
+class OpenEvolve:
+    """The real ProgramDatabase of openevolve at e01390d5. `default`: its own settings. `cells`: one island and the two features CAIN's archive uses."""
+    def __init__(s, seed, cells):
+        from openevolve.config import DatabaseConfig
+        from openevolve.database import Program, ProgramDatabase
+        logging.disable(logging.CRITICAL); random.seed(seed); s.P = Program; s.cells = cells; s.k = s.t = 0
+        s.db = ProgramDatabase(DatabaseConfig(random_seed=seed, log_prompts=False, **(dict(num_islands=1, feature_dimensions=["length", "early"], feature_bins=10) if cells else {})))
+    def add(s, p, q, cell, parent):
+        m = {"combined_score": 1 / (1 + q)}
+        if s.cells: m |= {"length": float(cell[0]), "early": float(cell[1])}
+        s.t += 1; i = str(uuid.UUID(int=random.getrandbits(128)))
+        s.db.add(s.P(id=i, code=json.dumps(p), parent_id=parent, metrics=m), iteration=s.t, target_island=s.k)
+        if parent is not None:
+            s.db.increment_island_generation(s.k)
+            if s.db.should_migrate(): s.db.migrate_programs()
+        s.k = (s.k + 1) % len(s.db.islands)
+    def pick(s):
+        a, more = s.db.sample_from_island(s.k, 5); return a.id, json.loads(a.code), json.loads(random.choice(more).code if more else a.code)
+
+
+===== FILE: engines/anyfamily.py =====
+"""search.py's own search(), with the family's measure and starting formula supplied.
+
+Needed because search.search() builds its own bin-packing Measure and starts from "best fit",
+so it cannot be pointed at another family. Everything that decides how CAIN searches -- parent
+drawn from the archive cells, mate drawn from all entries, the elite probability, the dedup, the
+size limit of 32, how `random` and `greedy` differ -- is copied verbatim from search.search()
+and must stay that way. equivalence_check() below proves it reproduces search.search() exactly
+on the home family.
+"""
+import random
+import search as S
+from archive import Archive, sha
+
+
+def search_on(arm, measure, start, seed, budget, imp=S.IMPROVER):
+    r, m, a, name = random.Random(f"{seed}/{arm}/{sha(imp)}"), measure, Archive(f"{arm}/{seed}"), sha(imp)
+    p = start; a.add(p, None, ["start"], *m(p), name); best = 0; tries = 0
+    while len(a.entries) < budget:
+        parent = None; tries += 1
+        if arm == "random": p, how = S.tree(r, round(S.IMPROVER["depth"]) + 1), ["fresh"]
+        else:
+            if arm in ("greedy", "restarts"): parent = best
+            else: parent = best if r.random() < imp["elite"] else r.choice(list(a.cells.values()))
+            mate = best if arm in ("greedy", "restarts") else r.randrange(len(a.entries))
+            p, how = S.change(a.entries[parent]["program"], r, imp, a.entries[mate]["program"]); how += [["mate", mate]] if "cross" in how else []
+        if S.size(p) > 32 or sha(p) in a.seen: continue
+        n = a.add(p, parent, how, *m(p), name)
+        if arm == "restarts" and n % (budget // 5) == 0: best = n = a.add(start, None, ["start again"], *m(start), name) if len(a.entries) < budget else n
+        if a.entries[n]["train"] < a.entries[best]["train"] or (arm in ("greedy", "restarts") and a.entries[n]["train"] == a.entries[best]["train"]): best = n
+    a.best, a.tries, a.calls = min(range(len(a.entries)), key=lambda i: (a.entries[i]["train"], i)), tries, m.calls
+    return a
+
+
+def equivalence_check(budget=400):
+    """search_on must give byte-identical results to search.search() on the home family."""
+    bad = 0
+    for arm in ("archive", "greedy", "random"):
+        for world in S.WORLDS:
+            for seed in (11, 12):
+                want = S.search(arm, world, seed, budget)
+                got = search_on(arm, S.Measure(world, seed, 4, 1000), S.FIXED["best fit"], seed, budget)
+                same = (sha(want.entries[want.best]["program"]) == sha(got.entries[got.best]["program"])
+                        and want.entries[want.best]["train"] == got.entries[got.best]["train"]
+                        and want.calls == got.calls and len(want.entries) == len(got.entries))
+                if not same:
+                    bad += 1
+                    print(f"  MISMATCH {arm}/{world}/{seed}: train {want.entries[want.best]['train']} vs {got.entries[got.best]['train']}, calls {want.calls} vs {got.calls}")
+    return bad
+
+
+if __name__ == "__main__":
+    bad = equivalence_check()
+    print(f"search_on vs search.search on the home family: {6 * 2} comparisons, mismatches: {bad}")
+    assert bad == 0
+
+===== FILE: engines/schedule.py =====
+"""A second task family: single-machine scheduling to minimise total weighted tardiness.
+
+Deliberately NOT bin packing. Different decision (which job to run next, not which bin to use),
+different variables (processing time, due date, weight, clock), different objective (lateness
+weighted by importance, not wasted space), different evaluator. What is shared on purpose is the
+search machinery: search.py's formula representation, mutation operators and size limit are used
+unchanged, so a comparison between arms measures the parent rule and not the domain.
+
+Instances follow Potts and Van Wassenhove's standard generator: p ~ U[1,100], w ~ U[1,10],
+due dates spread by a tardiness factor TF and a range RDD. The four worlds are four (TF, RDD)
+settings, from loose deadlines to tight ones.
+
+Score: total weighted tardiness summed over the instances, as a fraction of what WSPT (weight over processing time, the
+textbook rule) achieves on the same instances. 1.0 means no better than WSPT. Lower is better.
+"""
+import numpy as np
+import search as S
+
+LEAF = ("p", "d", "w", "t", "c")            # processing time, due date, weight, clock, constant
+WORLDS = {"loose": (0.2, 0.6), "medium": (0.4, 0.6), "tight": (0.6, 0.4), "very tight": (0.8, 0.4)}
+WSPT = ["/", ["w"], ["p"]]                   # the reference rule, and every arm's starting formula
+
+def install():
+    """Point search.py's mutation at this family's leaves. The runner asserts this took effect."""
+    S.LEAF = LEAF
+
+class Jobs:
+    """Scores a formula on `count` instances of `n` jobs at once, one scheduling step at a time."""
+    def __init__(self, world, seed, count, n):
+        tf, rdd = WORLDS[world]
+        rng = np.random.default_rng([seed, 23])
+        self.p = rng.integers(1, 101, (count, n)).astype(np.float64)
+        self.w = rng.integers(1, 11, (count, n)).astype(np.float64)
+        total = self.p.sum(1, keepdims=True)
+        self.d = np.maximum(1.0, np.floor(total * (1 - tf - rdd / 2) + total * rdd * rng.random((count, n))))
+        self.n, self.count, self.calls = n, count, 0
+        # Totals, not per-instance ratios: an instance on which WSPT already reaches zero
+        # tardiness would otherwise divide by nothing and swamp the mean.
+        self.ref = float(self._tardiness(WSPT).sum())
+        assert self.ref > 0, "this world leaves WSPT nothing to improve; it cannot score anything"
+
+    def _tardiness(self, prog):
+        p, d, w = self.p, self.d, self.w
+        rows = np.arange(self.count)
+        done = np.zeros(p.shape, bool); clock = np.zeros((self.count, 1)); twt = np.zeros(self.count); wspt = w / p; self.differ = 0
+        for _ in range(self.n):
+            # "item" is not a leaf of this family: it is only the shape template search.py's
+            # value() uses when a formula contains a constant. No formula can refer to it.
+            g = {"p": p, "d": d, "w": w, "t": np.broadcast_to(clock, p.shape), "item": p}
+            with np.errstate(all="ignore"):
+                v = np.nan_to_num(np.broadcast_to(S.value(prog, g), p.shape).astype(np.float64),
+                                  nan=-1e300, posinf=1e300, neginf=-1e300)
+            j = np.where(done, -np.inf, v).argmax(1)
+            self.differ += int((wspt[rows, j] < np.where(done, -np.inf, wspt).max(1)).sum())
+            clock = clock + p[rows, j][:, None]
+            twt += w[rows, j] * np.maximum(0.0, clock[:, 0] - d[rows, j])
+            done[rows, j] = True
+        return twt
+
+    def __call__(self, prog):
+        """(score, cell, behaviour) -- the same three values search.py's archive expects."""
+        self.calls += 1
+        ratio = float(self._tardiness(prog).sum()) / self.ref
+        a = self.differ / (self.n * self.count)          # share of decisions that differ from WSPT
+        cell = (min(7, int(S.size(prog) // 4)), min(9, int(a * 10)))
+        return ratio, cell, [round(a, 9), S.size(prog) / 32]
+
+===== FILE: engines/search.py =====
+"""Evolves small formulas for online bin packing. Every arm gets the same number of measured candidates and the same way of making them."""
+import ctypes, json, math, os, random, subprocess, sys, time
+from pathlib import Path
+import numpy as np
+from archive import Archive, sha
+HERE = Path(__file__).resolve().parent
+SO = Path(os.environ.get("PACK_SO", "/var/tmp/cm067/pack.so"))
+if not SO.exists():
+    SO.parent.mkdir(parents=True, exist_ok=True); subprocess.run(["gcc", "-O2", "-shared", "-fPIC", "-o", str(SO), str(HERE / "pack.c"), "-lm"], check=True)
+LIB = ctypes.CDLL(str(SO)); DP, IP = ctypes.POINTER(ctypes.c_double), ctypes.POINTER(ctypes.c_int)
+
+WORLDS = {"weibull": 100, "uniform": 150}          # sizes: Weibull(3)*45 in bins of 100 (FunSearch); uniform 20..100 in bins of 150 (OR-Library)
+def instances(world, seed, count, n):
+    rng, cap = np.random.default_rng([seed, 7]), WORLDS[world]
+    x = [np.clip(rng.weibull(3, n) * 45, 1, 100).astype(np.int32) if world == "weibull" else rng.integers(20, 101, n, dtype=np.int32) for _ in range(count)]
+    return cap, [np.ascontiguousarray(i) for i in x], sum(math.ceil(int(i.sum()) / cap) for i in x)
+
+# formula: ["item"], ["room"], ["left"], ["cap"], ["c", number], ["+", a, b] ...
+BIN = {"+": np.add, "-": np.subtract, "*": np.multiply, "/": lambda a, b: a / np.where(np.abs(b) < 1e-9, 1e-9, b), "max": np.maximum, "min": np.minimum, "<": lambda a, b: (a < b) * 1.0}
+UN = {"abs": np.abs, "sq": lambda a: a * a, "sqrt": lambda a: np.sqrt(np.abs(a)), "exp": lambda a: np.exp(np.clip(a, -30, 30))}
+LEAF = ("item", "room", "left", "cap", "c")
+GRID = {}
+def grid(cap):
+    if cap not in GRID:
+        s, r = np.meshgrid(np.arange(cap + 1.0), np.arange(cap + 1.0), indexing="ij"); GRID[cap] = {"item": s, "room": r, "left": r - s, "cap": np.full_like(s, cap)}
+    return GRID[cap]
+def value(p, g):
+    if p[0] == "c": return np.full_like(g["item"], p[1])
+    if p[0] in g: return g[p[0]]
+    return BIN[p[0]](value(p[1], g), value(p[2], g)) if p[0] in BIN else UN[p[0]](value(p[1], g))
+def size(p): return 1 + sum(size(a) for a in p[1:] if isinstance(a, list))
+
+class Measure:
+    def __init__(self, world, seed, count, n): self.cap, self.inst, self.low = instances(world, seed, count, n); self.n = n * count; self.calls = 0
+    def __call__(self, p):
+        """(share of bins above the lower bound, cell, behaviour)"""
+        self.calls += 1
+        with np.errstate(all="ignore"): t = np.ascontiguousarray(np.nan_to_num(value(p, grid(self.cap)), nan=-1e300, posinf=1e300, neginf=-1e300), dtype=np.float64)
+        bins = early = 0; e = ctypes.c_int()
+        for x in self.inst: bins += LIB.pack(t.ctypes.data_as(DP), x.ctypes.data_as(IP), len(x), self.cap, ctypes.byref(e)); early += e.value
+        q, a = bins / self.low - 1, early / self.n
+        return q, (min(7, int(size(p) // 4)), min(9, int(math.sqrt(a) * 14))), [round(a, 9), size(p) / 32]
+
+FIXED = {"best fit": ["-", ["c", 0.0], ["left"]], "worst fit, old bins first": ["-", ["room"], ["*", ["c", 1e6], ["<", ["-", ["cap"], ["c", 0.5]], ["room"]]]]}
+# the improver: how changes are made and where parents come from. This is what the second level may change.
+IMPROVER = {"subtree": 1.0, "point": 1.0, "constant": 1.0, "grow": 1.0, "shrink": 1.0, "cross": 1.0, "depth": 3.0, "sigma": 0.5, "steps": 1.0, "elite": 0.0}
+
+def leaf(r):
+    k = r.choice(LEAF); return ["c", round(r.choice((r.uniform(-2, 2), r.uniform(-100, 100))), 4)] if k == "c" else [k]
+def tree(r, d):
+    if d <= 0 or r.random() < .2: return leaf(r)
+    if r.random() < .75: return [r.choice(list(BIN)), tree(r, d - 1), tree(r, d - 1)]
+    return [r.choice(list(UN)), tree(r, d - 1)]
+def paths(p, at=()): return [at] + [q for i, a in enumerate(p[1:], 1) if isinstance(a, list) for q in paths(a, at + (i,))]
+def get(p, at):
+    for i in at: p = p[i]
+    return p
+def put(p, at, new):
+    if not at: return new
+    q = list(p); q[at[0]] = put(p[at[0]], at[1:], new); return q
+KINDS = ("subtree", "point", "constant", "grow", "shrink", "cross")
+def change(p, r, imp, mate):
+    done = []
+    for _ in range(1 + (r.random() < imp["steps"] - 1) if imp["steps"] < 2 else int(imp["steps"])):
+        k = r.choices(KINDS, [imp[k] for k in KINDS])[0]; at = r.choice(paths(p)); x = get(p, at); d = round(imp["depth"])
+        if k == "subtree": p = put(p, at, tree(r, d - 1))
+        elif k == "point": p = put(p, at, [r.choice(list(BIN)), *x[1:]] if x[0] in BIN else [r.choice(list(UN)), x[1]] if x[0] in UN else leaf(r))
+        elif k == "constant":
+            cs = [a for a in paths(p) if get(p, a)[0] == "c"]
+            if cs: at = r.choice(cs); c = get(p, at)[1]; p = put(p, at, ["c", round(c + r.gauss(0, 1) * imp["sigma"] * (abs(c) + .1), 4)])
+            else: p = put(p, at, ["+", x, ["c", round(r.gauss(0, imp["sigma"]), 4)]])
+        elif k == "grow": p = put(p, at, r.choice(([b := r.choice(list(BIN)), x, tree(r, 1)], [b, tree(r, 1), x])))
+        elif k == "shrink" and len(x) > 1 and isinstance(x[1], list): p = put(p, at, r.choice([a for a in x[1:]]))
+        elif k == "cross": p = put(p, at, get(mate, r.choice(paths(mate))))
+        done.append(k)
+    return p, done
+
+def search(arm, world, seed, budget, imp=IMPROVER, train=(4, 1000)):
+    """Returns the archive. `random` never looks at results, `greedy` changes only the best, `restarts` does so five times from the start with a fifth of the budget each, `archive` draws parents from all kept kinds."""
+    r, m, a, name = random.Random(f"{seed}/{arm}/{sha(imp)}"), Measure(world, seed, *train), Archive(f"{arm}/{world}/{seed}"), sha(imp)
+    p = FIXED["best fit"]; a.add(p, None, ["start"], *m(p), name); best = 0; tries = 0
+    while len(a.entries) < budget:
+        parent = None; tries += 1
+        if arm == "random": p, how = tree(r, round(IMPROVER["depth"]) + 1), ["fresh"]
+        else:
+            if arm in ("greedy", "restarts"): parent = best
+            else: parent = best if r.random() < imp["elite"] else r.choice(list(a.cells.values()))
+            mate = best if arm in ("greedy", "restarts") else r.randrange(len(a.entries))
+            p, how = change(a.entries[parent]["program"], r, imp, a.entries[mate]["program"]); how += [["mate", mate]] if "cross" in how else []
+        if size(p) > 32 or sha(p) in a.seen: continue          # known or too large: no measurement, in every arm
+        n = a.add(p, parent, how, *m(p), name)
+        if arm == "restarts" and n % (budget // 5) == 0: best = n = a.add(FIXED["best fit"], None, ["start again"], *m(FIXED["best fit"]), name) if len(a.entries) < budget else n
+        if a.entries[n]["train"] < a.entries[best]["train"] or (arm in ("greedy", "restarts") and a.entries[n]["train"] == a.entries[best]["train"]): best = n
+    a.best, a.tries, a.calls = min(range(len(a.entries)), key=lambda i: (a.entries[i]["train"], i)), tries, m.calls
+    return a
+HOLD = 10_000_000
+def hidden(world, seed): return Measure(world, HOLD + seed, 20, 2000)
+
+===== FILE: engines/archive.py =====
+"""A branching archive of candidates: append-only, hash-chained, every entry names its parent and the change. Nothing is ever deleted."""
+import hashlib, json, math
+canon = lambda x: json.dumps(x, sort_keys=True, separators=(",", ":"))
+sha = lambda x: hashlib.sha256(canon(x).encode()).hexdigest()
+
+
+class Archive:
+    def __init__(self, tag):
+        self.tag, self.entries, self.head, self.cells, self.seen = tag, [], "0" * 64, {}, {}
+
+    def add(self, program, parent, change, train, cell, behaviour, improver):
+        """Rejected and weak candidates get an entry as well. The best of a cell is what parents are drawn from."""
+        n = len(self.entries)
+        old = self.cells.get(cell)
+        kept = old is None or train < self.entries[old]["train"]
+        body = {"tag": self.tag, "n": n, "program": program, "program_sha256": sha(program), "parent": parent, "generation": 0 if parent is None else self.entries[parent]["generation"] + 1,
+                "change": change, "train": train, "cell": list(cell), "behaviour": behaviour, "improver_sha256": improver, "decision": "KEPT" if kept else "NOT_KEPT", "prev": self.head}
+        self.head = sha(body); self.entries.append({**body, "hash": self.head}); self.seen[body["program_sha256"]] = n
+        if kept: self.cells[cell] = n
+        return n
+
+    def lineage(self, n):
+        out = []
+        while n is not None: out.append(n); n = self.entries[n]["parent"]
+        return out[::-1]
+
+    def pareto(self):
+        """Nobody else is both better and smaller."""
+        size = lambda p: 1 + sum(size(a) for a in p[1:] if isinstance(a, list))
+        pts = sorted((e["train"], size(e["program"]), e["n"]) for e in self.entries); out, low = [], math.inf
+        for q, s, n in pts:
+            if s < low: out.append(n); low = s
+        return out
+
+    def novelty(self, behaviour, k=10):
+        d = sorted(math.dist(behaviour, e["behaviour"]) for e in self.entries); return sum(d[:k]) / max(1, len(d[:k]))
+
+    def rollback(self, length):
+        """The state as it was after `length` entries, as a new archive; this one keeps everything."""
+        return rebuild(self.entries[:length])
+
+
+def rebuild(entries, measure=None):
+    """Rebuild every table from the entries alone and check the chain; with `measure`, calculate every score again."""
+    a = Archive(entries[0]["tag"] if entries else "")
+    for e in entries:
+        if e["parent"] is not None and not 0 <= e["parent"] < len(a.entries): raise ValueError(f"entry {e['n']}: unknown parent")
+        if measure and measure(e["program"]) != (e["train"], tuple(e["cell"]), e["behaviour"]): raise ValueError(f"entry {e['n']}: score does not come out again")
+        a.add(e["program"], e["parent"], e["change"], e["train"], tuple(e["cell"]), e["behaviour"], e["improver_sha256"])
+        if a.entries[-1] != e: raise ValueError(f"entry {e['n']}: changed")
+    return a
