@@ -244,5 +244,8 @@ The prediction ledger, with plan-freeze timestamps, is in the same folder: five 
 
 **We would welcome a repeat by someone else, especially one that disagrees.** Open an issue with your numbers.
 
+## Licence
+[Apache-2.0](LICENSE), since 2026-12-29. You may use, change and share everything in this repository under its terms; see [`NOTICE`](NOTICE) for the projects our competitor rules come from.
+
 ## Status
 Independent external replications of CAIN-42: **0.** AGI: **not established.** RSI: **experimental.** This page is a first-order search comparison and changes none of those.

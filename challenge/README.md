@@ -40,5 +40,4 @@ We count an **independent external replication** only when all but "statistics" 
 [`tamper_test.py`](tamper_test.py) damages copies of this package in nine ways. `--check` catches seven. It misses two: reworded commentary and a changed freeze time, when the hash list is rebuilt to match. **The hash lists were made by us, so they show that files are unchanged, not that we were honest.** The git history is a second trace, and also ours.
 
 ## Not solved yet
-- This repository has **no licence file**. Until the owner chooses one, you have no clear permission to reuse the code beyond what GitHub's terms allow.
 - No outside party holds a copy of the plans from before the runs, so the freeze times rest on our word and our commits.

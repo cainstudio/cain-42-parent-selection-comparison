@@ -1,0 +1,16 @@
+CAIN-42 parent-selection comparison
+Copyright 2026 FIRME AI Corporation
+
+Licensed under the Apache License, Version 2.0; see LICENSE. The licence covers what is in this
+repository. It does not cover the private CAIN-42 engine, approval gate, prompt firewall,
+containment or MCPGate, which are not here.
+
+Some competitor rules were rewritten from the source code of these projects, all under Apache-2.0:
+- Darwin Goedel Machine, https://github.com/jennyzzt/dgm, commit a565fd2d (class DGM)
+- Huxley-Goedel Machine, https://github.com/metauto-ai/HGM, commit 013872d (class HGM)
+- Regularized RSI, https://github.com/google-research/rrsi, commit 59cfe48 (class RRSI)
+The changes: rewritten for a search over formulas, without a language model. They are not the
+original systems, and their authors have not reviewed or endorsed them.
+
+OpenEvolve (https://github.com/algorithmicsuperintelligence/openevolve, Apache-2.0) is used by some
+experiments but is not included.
