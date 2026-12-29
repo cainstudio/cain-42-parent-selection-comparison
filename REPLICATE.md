@@ -42,6 +42,24 @@ Every run is seeded and deterministic. If your rerun produces different rows, ei
 seeding is not as deterministic as we believe, your environment differs in a way we failed to
 pin, or we are wrong. All three are findings. Please open an issue.
 
+## The exact environment, so you need not trust ours
+
+[`D30_PUBLIC_DATA_AND_DEPENDENCY_MANIFEST.json`](D30_PUBLIC_DATA_AND_DEPENDENCY_MANIFEST.json)
+records what produced every published number: **Python 3.14.4, numpy 2.3.3, scipy 1.16.2, gcc 15.2.0,
+x86_64 Linux, no GPU, 6 processors.**
+
+`--check` needs only python3, numpy and scipy. A rerun also needs gcc, because `search.py` compiles
+an 11-line C inner loop once. Two of the ten arms need the real `openevolve` package; the other
+eight run without it.
+
+**We have not tested whether other numpy or scipy versions reproduce these numbers.**
+`scipy.stats.wilcoxon` and numpy's PCG64 generator are where a version change could alter a result.
+If your rerun differs, put your versions in the issue -- a version-dependent result is a finding,
+and we would want to know.
+
+Nothing in the replication requires a private repository of ours, an API key, a network connection,
+or any contact with us.
+
 ## What to attack
 
 These are the weakest points as we see them. We would rather you started here than wasted time.

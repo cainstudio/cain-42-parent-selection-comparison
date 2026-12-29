@@ -1,0 +1,49 @@
+{
+ "purpose": "The exact environment that produced every published result, so an outside researcher can reconstruct it rather than trusting ours. D30 Phase 7.",
+ "recorded": "2026-12-29",
+ "environment_used_for_all_published_runs": {
+  "python": "3.14.4",
+  "numpy": "2.3.3",
+  "scipy": "1.16.2",
+  "gcc": "15.2.0 (Ubuntu 15.2.0-16ubuntu1)",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "machine": "x86_64",
+  "gpu": null,
+  "processors": 6,
+  "ram_gb": 15
+ },
+ "minimum_needed": {
+  "to_run_REPLICATE_check": [
+   "python3",
+   "numpy",
+   "scipy"
+  ],
+  "to_rerun_an_experiment": [
+   "python3",
+   "numpy",
+   "scipy",
+   "gcc"
+  ],
+  "gcc_note": "search.py compiles pack.c once with gcc -O2 -shared -fPIC. The bin-packing inner loop is 11 lines of C. Nothing else is compiled.",
+  "openevolve_note": "The openevolve and openevolve cells arms import the real openevolve ProgramDatabase from competitors/algorithmicsuperintelligence_openevolve. Without it, eight of the ten arms still run; those two do not."
+ },
+ "version_sensitivity": {
+  "tested": false,
+  "statement": "We have NOT tested whether other versions of numpy or scipy reproduce these numbers. scipy.stats.wilcoxon and numpy's PCG64 generator are the two places a version change could alter results. If your rerun differs, record your versions in the issue: a version-dependent result is itself a finding and we would want to know.",
+  "deterministic": "Each row is deterministic in (task, world, arm) given the seed. Worker count does not affect any row. Row ORDER in rows.jsonl depends on worker scheduling; the analysis is order-independent."
+ },
+ "what_is_NOT_required": [
+  "Any CAIN-42 private repository.",
+  "The engine, approval gate, prompt firewall, containment or MCPGate.",
+  "Any API key, model access or network connection. The published code makes no network calls; verified by grep, see D28_ENVIRONMENT_INTERACTION_BASELINE.json.",
+  "Any credential of ours, or any communication with us."
+ ],
+ "replication_counters": {
+  "internal_executions": 7,
+  "internal_verifications": 3,
+  "internal_verifications_note": "A paid review, the owner's own signed run, and a commissioned AI audit. Arranged by us; none is independent or scientific.",
+  "independent_computational_reproductions": 0,
+  "independent_external_replications": 0,
+  "counter_rule": "An external replication is counted only after the work has actually been done by someone unaffiliated and its evidence examined. Publishing a package and inviting replication counts as neither."
+ }
+}
