@@ -108,6 +108,28 @@ Greedy and random were not among the four preregistered tests, so they get no ve
 - **One run.** 40 tasks x 2 worlds, seeds from 130,000,000. No repeat with fresh seeds yet.
 - **The OpenEvolve arms do not reproduce exactly from the same seed**, found during review of this run. Their database draws on state we do not control from the seed, so those two columns move a little between runs. The CAIN, DGM, greedy and random arms are deterministic. This is a reason to repeat the run before leaning on the exact OpenEvolve margins.
 
+## Replicate this — we have had no independent replication
+
+**Independent scientific replications: 0.** Three signed verifications exist (a paid review,
+the owner's own signed run, a commissioned AI audit); **none is an independent scientific
+replication**, because we arranged all three.
+
+```
+./REPLICATE.sh --check          # ~1 min: recompute every published number from the raw data
+./REPLICATE.sh --rerun run6     # hours: regenerate the raw data from scratch
+```
+
+`--check` runs `recheck_all.py`, a **second implementation** of the statistics written to
+disagree with the analysis scripts if they are wrong. It currently recomputes **101 published
+values and matches all of them**, and it also verifies the file manifest and that the frozen
+preregistrations have not been altered.
+
+[`REPLICATE.md`](REPLICATE.md) lists the five weakest points in this work and asks you to
+attack those first — starting with the fact that **all five competitors are our own
+reimplementations**, which is the single biggest risk to every win here and the one thing we
+cannot audit ourselves. **A failed replication is worth more to us than another result, and
+will be linked from this README.**
+
 ## A third task family, and run 7 in progress
 
 [`family3/FAMILY3.md`](family3/FAMILY3.md) -- built and verified 2026-12-29.
