@@ -1,0 +1,28 @@
+{
+ "cain archive vs greedy": {
+  "difference_points": -0.194,
+  "interval": [
+   -0.3,
+   -0.077
+  ],
+  "cain_better:worse": [
+   17,
+   3
+  ],
+  "p_uncorrected": 0.00315,
+  "verdict": "NONE: not preregistered, reported as exploratory"
+ },
+ "cain archive vs random": {
+  "difference_points": -0.128,
+  "interval": [
+   -0.239,
+   -0.008
+  ],
+  "cain_better:worse": [
+   14,
+   6
+  ],
+  "p_uncorrected": 0.0484,
+  "verdict": "NONE: not preregistered, reported as exploratory"
+ }
+}

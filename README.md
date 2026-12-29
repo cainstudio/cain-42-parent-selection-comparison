@@ -108,6 +108,26 @@ Greedy and random were not among the four preregistered tests, so they get no ve
 - **One run.** 40 tasks x 2 worlds, seeds from 130,000,000. No repeat with fresh seeds yet.
 - **The OpenEvolve arms do not reproduce exactly from the same seed**, found during review of this run. Their database draws on state we do not control from the seed, so those two columns move a little between runs. The CAIN, DGM, greedy and random arms are deterministic. This is a reason to repeat the run before leaning on the exact OpenEvolve margins.
 
+## Run 6: the wins hold on packing families never searched
+
+[`run6/RESULT6.md`](run6/RESULT6.md) -- preregistered 2026-12-28T23:32:34Z, run 2026-12-29, 800 rows.
+
+**All seven preregistered tests are WINs.** Against four held-out packing families, CAIN's
+archive-based parent selection beat all five reimplemented competitors under matched compute:
+differences of 0.22 to 0.38 points of waste, every confidence interval excluding zero, Holm
+p-values from 0.00004 to 0.0073. CAIN finished first of ten arms (3.506 percent waste) and
+second-fastest. The prediction frozen before the run held.
+
+This also replaces run 3, whose CAIN arm was defective -- it drew parents from all candidates
+instead of from the archive. That run was stopped and is preserved at
+[`run3-stopped/`](run3-stopped) as data, not as a result.
+
+**It does not rescue runs 4 and 5.** On the scheduling family CAIN placed 6th of 10; packing
+formulas transferred to scheduling at 0:20. Three runs now agree: this is a good parent-selection
+rule for bin-packing search, it generalizes across packing worlds, and it does not generalize
+beyond packing. CAIN also loses one of the four held-out families outright
+("uniform, smaller bins", 3.548 against random's 3.494), which is reported rather than averaged away.
+
 ## Who actually did what
 [`attribution/`](attribution) separates the software's contribution from its operator's, because conflating them is the easiest way to overstate a system like this.
 
