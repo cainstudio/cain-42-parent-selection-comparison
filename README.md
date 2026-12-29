@@ -134,7 +134,7 @@ the owner's own signed run, a commissioned AI audit); **none is an independent s
 replication**, because we arranged all three.
 
 ```
-./REPLICATE.sh --check          # ~1 min: recompute every published number from the raw data
+./REPLICATE.sh --check          # ~2 min: recompute the statistics and the held-out scores
 ./REPLICATE.sh --rerun run6     # hours: regenerate the raw data from scratch
 ```
 
@@ -142,6 +142,12 @@ replication**, because we arranged all three.
 disagree with the analysis scripts if they are wrong. It currently recomputes **146 published
 values (runs 2, 4, 6 and 7) and matches all of them**, and it also verifies the file manifest and that the frozen
 preregistrations have not been altered.
+
+It then runs `rescore.py`, which recomputes **all 1,600 held-out scores of runs 6 and 7** from the
+stored formulas.
+
+**To challenge a claim, start at [`challenge/`](challenge):** each claim with its status and limits, how
+to report a failed replication, and what our own checks cannot catch.
 
 [`REPLICATE.md`](REPLICATE.md) lists the five weakest points in this work and asks you to
 attack those first, starting with the fact that **four of the five competitor rules are our own

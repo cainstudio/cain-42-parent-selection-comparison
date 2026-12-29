@@ -17,12 +17,13 @@ found and published by us; a fifth found by someone else would be worth more tha
 ```
 git clone https://github.com/cainstudio/cain-42-parent-selection-comparison
 cd cain-42-parent-selection-comparison
-./REPLICATE.sh --check         # verifies every published number against the published raw data, ~1 minute
+./REPLICATE.sh --check         # recomputes statistics and held-out scores, ~2 minutes
 ```
 
 This recomputes the statistics in every published analysis from the raw rows, with code you
-can read, and tells you whether they match. It needs only Python, numpy and scipy. **It does
-not rerun the experiments**, so it cannot catch a bug in the experiment itself — it catches
+can read, and tells you whether they match. It needs only Python, numpy and scipy. It also recomputes all 1,600 held-out
+scores of runs 6 and 7 from the stored formulas (this step needs gcc). **It does
+not rerun the searches**, so it cannot catch a bug in the experiment itself — it catches
 analysis errors, transcription errors and tampering. One published p-value was wrong once
 (rounded to 0.0, corrected in `run5/analysis.json`), which is exactly the class of error this
 catches.
@@ -41,7 +42,7 @@ good check that we have not quietly tuned the failures.
 **What should match exactly, and what will not.** Eight arms are deterministic for a given seed: on
 2026-12-29 we recomputed 16 of run 6's rows in those arms, and all 16 were identical. **The two
 OpenEvolve arms are not:** three of the four rows we recomputed came out different, so expect their
-numbers to move between reruns. (This page used to say that every run is deterministic. That was wrong.)
+numbers to move between reruns. Setting `PYTHONHASHSEED=0` did not cure it; we do not know the cause. (This page used to say that every run is deterministic. That was wrong.)
 
 If a row of another arm differs, then your environment matters in a way we failed to pin, or we are
 wrong. Either is a finding. Please open an issue.
@@ -52,7 +53,7 @@ wrong. Either is a finding. Please open an issue.
 records what produced every published number: **Python 3.14.4, numpy 2.3.3, scipy 1.16.2, gcc 15.2.0,
 x86_64 Linux, no GPU, 6 processors.**
 
-`--check` needs only python3, numpy and scipy. A rerun also needs gcc, because `search.py` compiles
+`--check` needs python3, numpy and scipy, and gcc for its last step. A rerun also needs gcc, because `search.py` compiles
 an 11-line C inner loop once, **and the real `openevolve` package** at the commit our runs used:
 
     pip install "git+https://github.com/algorithmicsuperintelligence/openevolve@e01390d5de247f74ad12d83c147a063e5819f632"

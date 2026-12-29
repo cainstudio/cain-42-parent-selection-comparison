@@ -1,0 +1,109 @@
+{
+ "updated": "2026-12-29",
+ "status_words": {
+  "PROPOSED": "idea, no completed experiment",
+  "INTERNALLY DEMONSTRATED": "we ran it and observed it",
+  "INTERNALLY VERIFIED": "our own second check agrees",
+  "INDEPENDENTLY REPRODUCED": "someone else's execution gave the same numbers",
+  "INDEPENDENTLY REPLICATED": "an unaffiliated researcher repeated the study",
+  "INDEPENDENTLY VALIDATED": "independent evidence supports the conclusion",
+  "CHALLENGED": "an open, substantive objection exists",
+  "REJECTED": "the evidence does not support the claim",
+  "INCOMPLETE": "evidence missing"
+ },
+ "rule": "A claim is never deleted. Its status and wording may change, and each change is added to its history.",
+ "counts": {
+  "independently_reproduced": 0,
+  "independently_replicated": 0,
+  "independently_validated": 0,
+  "challenges_received": 0
+ },
+ "claims": [
+  {
+   "id": "C1",
+   "claim": "In runs 1 and 2, CAIN's parent rule wasted less than each of the competitor rules tested, on the packing tasks its archive was developed on.",
+   "status": "INTERNALLY VERIFIED",
+   "evidence": [
+    "run1/",
+    "run2/",
+    "bench2/RESULT2.md"
+   ],
+   "limits": "It could not be told apart from a plain hill-climber or random formulas in those runs.",
+   "history": []
+  },
+  {
+   "id": "C2",
+   "claim": "In run 6, CAIN's parent rule beat all seven competitor arms on four packing families it had not searched before (7 of 7 preregistered tests).",
+   "status": "INTERNALLY VERIFIED",
+   "evidence": [
+    "bench6/PLAN6.md",
+    "run6/"
+   ],
+   "limits": "Effects are about a quarter of a percentage point. The HGM, RRSI and DGM rules are our reimplementations; T1 and T2 rest on arms that do not reproduce exactly.",
+   "history": [
+    "2026-12-29: 'best on three of four families, second-fastest' corrected to two of four, third-fastest."
+   ]
+  },
+  {
+   "id": "C3",
+   "claim": "The same rule has an advantage on weighted-tardiness scheduling.",
+   "status": "REJECTED",
+   "evidence": [
+    "family2/RESULT4.md"
+   ],
+   "limits": "One of seven tests won, sixth of ten. Not shown, which is not the same as shown to be absent.",
+   "history": []
+  },
+  {
+   "id": "C4",
+   "claim": "The same rule has an advantage on online knapsack.",
+   "status": "REJECTED",
+   "evidence": [
+    "bench7/PLAN7.md",
+    "run7/RESULT7.md"
+   ],
+   "limits": "None of seven tests won, fifth of ten. Not shown, which is not the same as shown to be absent.",
+   "history": []
+  },
+  {
+   "id": "C5",
+   "claim": "Formulas found on packing are useful on scheduling.",
+   "status": "REJECTED",
+   "evidence": [
+    "transfer/RESULT5.md"
+   ],
+   "limits": "Worse than the baseline on all 20 tasks, under one mapping written by hand.",
+   "history": []
+  },
+  {
+   "id": "C6",
+   "claim": "Eight of the ten arms give identical rows when rerun with the same seeds.",
+   "status": "INTERNALLY DEMONSTRATED",
+   "evidence": [
+    "REPLICATE.md"
+   ],
+   "limits": "16 rows of 640 recomputed in run 6, on the same machine.",
+   "history": [
+    "2026-12-29: the earlier claim that every run is deterministic was wrong; OpenEvolve's arms are not."
+   ]
+  },
+  {
+   "id": "C7",
+   "claim": "The published held-out scores of runs 6 and 7 belong to the published formulas.",
+   "status": "INTERNALLY VERIFIED",
+   "evidence": [
+    "rescore.py"
+   ],
+   "limits": "All 1,600 recomputed identically, with the published evaluator.",
+   "history": []
+  },
+  {
+   "id": "C8",
+   "claim": "CAIN-42 improves itself recursively, or improves how it improves (second order).",
+   "status": "INCOMPLETE",
+   "evidence": [],
+   "limits": "Not tested in this repository. Not established.",
+   "history": []
+  }
+ ]
+}

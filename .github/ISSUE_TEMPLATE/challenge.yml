@@ -1,0 +1,30 @@
+name: Challenge or replication
+description: Report a rerun, a failed replication, an error, or an objection. Negative results are welcome.
+title: "[challenge] "
+body:
+  - type: input
+    id: claim
+    attributes: {label: "Which claim?", description: "An ID from challenge/CLAIMS.json, for example C2"}
+    validations: {required: true}
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "What is it?"
+      options: [Replication that agrees, Replication that disagrees, Statistical error, Data leakage or contamination, Unfair competitor rule, Weak method or confounder, Code or packaging defect, Other]
+    validations: {required: true}
+  - type: input
+    id: who
+    attributes: {label: Name or pseudonym, description: Optional; a pseudonym is fine}
+  - type: checkboxes
+    id: independence
+    attributes:
+      label: Independence (tick what is true)
+      options:
+        - label: I ran it on my own machine, without help from the project
+        - label: I used my own analysis code
+        - label: I designed or reviewed the test myself
+        - label: I have no payment, employment, family or other tie to FIRME AI Corporation
+  - type: textarea
+    id: found
+    attributes: {label: "What did you do and find?", description: "Commit, commands, seeds, versions, processor, and numbers. Attach or link raw output."}
+    validations: {required: true}

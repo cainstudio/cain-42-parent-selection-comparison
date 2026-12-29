@@ -13,15 +13,18 @@ case "${1:---check}" in
         echo "SHA256SUMS: MISMATCH -- files differ from what was published"; exit 1; }
     echo
     echo "== frozen preregistrations =="
-    for d in bench6 bench7; do
-        [ -f "$d/FROZEN"*.sha256 ] || continue
+    for d in bench bench2 family2 transfer bench6 bench7; do
         ( cd "$d" && sha256sum -c FROZEN*.sha256 --quiet \
-          && echo "$d: preregistration intact, $(cat FROZEN*_AT)" ) \
+          && echo "$d: preregistration intact, $(cat FROZEN*_AT ../FROZEN_AT 2>/dev/null | head -1)" ) \
           || { echo "$d: PREREGISTRATION ALTERED"; exit 1; }
     done
     echo
     echo "== recompute every published statistic from the raw rows =="
-    exec $PY recheck_all.py
+    $PY recheck_all.py
+    echo
+    echo "== recompute all 1,600 held-out scores of runs 6 and 7 from the stored formulas =="
+    if command -v gcc >/dev/null; then exec $PY rescore.py; fi
+    echo "SKIPPED: this step needs gcc. The scores in rows.jsonl were NOT checked."
     ;;
 --rerun)
     run=${2:?usage: ./REPLICATE.sh --rerun run6}
