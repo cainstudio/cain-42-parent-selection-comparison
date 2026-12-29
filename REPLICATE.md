@@ -30,7 +30,7 @@ catches.
 ## The thing that would actually matter
 
 ```
-./REPLICATE.sh --rerun run6    # reruns the experiment from scratch, several hours
+./REPLICATE.sh --rerun run6    # reruns the experiment; took us 34 minutes with 3 workers
 ```
 
 This regenerates the raw data rather than trusting ours. Run 6 is the strongest published
@@ -38,9 +38,13 @@ result — seven preregistered tests, all WINs — so it is the one most worth a
 and run 5 are the published negative results; reruns of those are equally welcome and are a
 good check that we have not quietly tuned the failures.
 
-Every run is seeded and deterministic. If your rerun produces different rows, either the
-seeding is not as deterministic as we believe, your environment differs in a way we failed to
-pin, or we are wrong. All three are findings. Please open an issue.
+**What should match exactly, and what will not.** Eight arms are deterministic for a given seed: on
+2026-12-29 we recomputed 16 of run 6's rows in those arms, and all 16 were identical. **The two
+OpenEvolve arms are not:** three of the four rows we recomputed came out different, so expect their
+numbers to move between reruns. (This page used to say that every run is deterministic. That was wrong.)
+
+If a row of another arm differs, then your environment matters in a way we failed to pin, or we are
+wrong. Either is a finding. Please open an issue.
 
 ## The exact environment, so you need not trust ours
 
@@ -49,15 +53,18 @@ records what produced every published number: **Python 3.14.4, numpy 2.3.3, scip
 x86_64 Linux, no GPU, 6 processors.**
 
 `--check` needs only python3, numpy and scipy. A rerun also needs gcc, because `search.py` compiles
-an 11-line C inner loop once, **and the real `openevolve` package**, which is not vendored here:
-`pip install openevolve`, or clone
-[algorithmicsuperintelligence/openevolve](https://github.com/algorithmicsuperintelligence/openevolve)
-onto your PYTHONPATH.
+an 11-line C inner loop once, **and the real `openevolve` package** at the commit our runs used:
+
+    pip install "git+https://github.com/algorithmicsuperintelligence/openevolve@e01390d5de247f74ad12d83c147a063e5819f632"
+
+The PyPI release 0.4.2 has different code in the part we use. We have not tested whether it gives the
+same numbers. (Until 2026-12-29 this page said plain `pip install openevolve`.)
 
 > **Correction, 2026-12-29.** This file previously said that without openevolve "the other eight
 > run without it". **That was false.** The worker pool aborts at the first openevolve job and the
-> entire rerun fails with `ModuleNotFoundError`. An outside test on an anonymous clone at `6f42dc0`,
-> in a sealed offline room, found this; we confirmed it. `./REPLICATE.sh --rerun` now checks for
+> entire rerun fails with `ModuleNotFoundError`. Another AI session of this same project
+> found it, on the same server, with an anonymous clone at `6f42dc0` in a sealed offline room.
+> That is an internal check, not an outside one: **defects found by outsiders so far: 0.** `./REPLICATE.sh --rerun` now checks for
 > openevolve up front and explains the options instead of failing deep inside the pool.
 >
 > For an offline machine, `rerun_without_openevolve.py` runs the remaining eight arms. That yields
@@ -65,7 +72,9 @@ onto your PYTHONPATH.
 > with the published ones and it is **not a replication of the published result**. Both the script
 > and its analyser say so in their own output.
 
-**We have not tested whether other numpy or scipy versions reproduce these numbers.**
+**Other versions are only partly tested.** With numpy 2.6.0 + scipy 1.18.1, an internal check matched
+the published statistics of runs 2, 4 and 6, and recomputed eight of run 6's 800 rows (one per arm
+without OpenEvolve) identically. Same machine, same Python; everything else is untested.
 `scipy.stats.wilcoxon` and numpy's PCG64 generator are where a version change could alter a result.
 If your rerun differs, put your versions in the issue -- a version-dependent result is a finding,
 and we would want to know.
@@ -77,17 +86,17 @@ or any contact with us.
 
 These are the weakest points as we see them. We would rather you started here than wasted time.
 
-1. **The competitors are our reimplementations.** HGM, RRSI, DGM and OpenEvolve were
-   reimplemented from their papers and source, with commits recorded, because we would not
-   execute third-party code. If we have reimplemented any of them unfairly, every win is
+1. **Most competitor rules are our reimplementations.** HGM, RRSI and DGM were rewritten from
+   their papers and source, with commits recorded. OpenEvolve's arms run its real
+   `ProgramDatabase`, but inside our search loop and without a language model. If we have reimplemented any of them unfairly, every win is
    suspect. This is the biggest single risk in the work and we cannot audit it ourselves.
 2. **Effects are small.** Run 6's differences are roughly a quarter of a percentage point of
    waste. They are consistent and paired, not large.
 3. **Two of our three task families are the same shape.** Packing and scheduling both score
    candidates and take an argmax, so a formula and any increasing transform of it decide
    identically in both. Our published "generalizes across packing, not beyond" may rest on one
-   family tested twice. Family 3 (online knapsack, a threshold policy, no argmax) exists to
-   test that and the run is in progress.
+   family tested twice. Family 3 (online knapsack, a threshold policy, no argmax) was built
+   to test that. Run 7 showed no advantage there: 0 of 7 tests won.
 4. **The scoring could be wrong.** Each family's scorer was checked against an independently
    written slow implementation (768 pairs for scheduling, 768 for knapsack, 0 mismatches), but
    both implementations are ours.
@@ -99,7 +108,7 @@ These are the weakest points as we see them. We would rather you started here th
 
 The CAIN-42 engine, approval gate, prompt firewall, containment and MCPGate are **private** and
 are not auditable. External audits record this as a limit, and so do we. **Nothing in this
-repository depends on them.** Everything published here is 277 lines of formula search,
+repository depends on them.** The CAIN software published here is 384 lines of formula search,
 archive, and task evaluators, with no model and no network in the loop — see
 [`attribution/`](attribution). You can check every claim on this page without access to
 anything we have withheld.

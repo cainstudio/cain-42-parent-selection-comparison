@@ -84,8 +84,8 @@
    "plan": "PLAN6.md",
    "frozen": "2026-12-28T23:32:34Z",
    "prediction": "the wins will survive four new distributions of the same problem",
-   "outcome": null,
-   "correct": null,
+   "outcome": "all seven tests won on four new packing families",
+   "correct": true,
    "attributed_to": "EXTERNAL_LLM_AGENT"
   },
   {
@@ -95,12 +95,20 @@
    "outcome": "HGM finished fourth of six",
    "correct": false,
    "attributed_to": "EXTERNAL_LLM_AGENT"
+  },
+  {
+   "plan": "PLAN7.md",
+   "frozen": "2026-12-29T00:16:40Z",
+   "prediction": "CAIN mid-field on online knapsack, nearer run 4 than run 6, about 2 in 3",
+   "outcome": "fifth of ten, no test won",
+   "correct": true,
+   "attributed_to": "EXTERNAL_LLM_AGENT"
   }
  ],
  "calibration": {
-  "qualitative": "4 predictions, 2 correct, 1 wrong, 1 open",
+  "qualitative": "5 predictions, 4 correct, 1 wrong",
   "statistically_established": false,
-  "note": "four predictions cannot establish probability calibration; this is a qualitative record and it belongs to the external agent, not to CAIN software"
+  "note": "five predictions cannot establish probability calibration; this is a qualitative record and it belongs to the external agent, not to CAIN software"
  },
  "status": {
   "AGI": "NOT_ESTABLISHED",

@@ -6,9 +6,11 @@ Frozen head-to-head comparisons between the parent-selection rules of **CAIN-42*
 
 **On a second problem: one of seven, and CAIN finishes sixth of ten arms.** Run 4 (`family2/`, `run4/`) repeated all seven tests on weighted-tardiness scheduling, a domain no arm was tuned on. **The advantage is specific to bin packing.**
 
+**On a third problem: none of seven, fifth of ten.** Run 7 (`bench7/`, `run7/`) used online knapsack, which has a different structure. All seven tests are inconclusive. See [`run7/RESULT7.md`](run7/RESULT7.md).
+
 **And what CAIN discovers does not travel at all.** Run 5 (`transfer/`, `run5/`) scored its packing formulas on scheduling: worse than the baseline on 0 of 20 tasks, and worse than the formula its own search started from.
 
-Both negative runs were preregistered with their falsification conditions written down first, and `PLAN4.md` named the failure as the more likely outcome **before** the run. Runs 1 and 2 are not retracted; their plans, seeds and data are untouched. The measurements were right. The generalisation would have been wrong.
+Runs 4, 5 and 7 were all preregistered, and `PLAN4.md` named the failure as the more likely outcome **before** the run. Runs 1 and 2 are not retracted; their plans, seeds and data are untouched. The measurements were right. The generalisation would have been wrong.
 
 **The limit, stated once and stated first: in both runs CAIN cannot be told apart from a plain hill-climber or from fresh random formulas on this task.** It beats every sophisticated competitor rule and ties with the simplest possible baselines. Both runs are on the task family CAIN's archive was developed on. See [`bench2/RESULT2.md`](bench2/RESULT2.md).
 
@@ -117,7 +119,7 @@ orchestration, no browser or computer use, no vision, no simulator, no robotics,
 estimation, no world model, no reinforcement learning, no action authorization, and **no network
 access from the code at all**.
 
-The software that produced **every** result in this repository is **384 lines** across three task
+The CAIN software behind the results in this repository, not counting the run scripts and the competitor rules, is **384 lines** across three task
 families (`search.py` 97, `archive.py` 51, `pack.c` 11, `schedule.py` 64, `anyfamily.py` 54,
 `knapsack.py` 107). It was 277 lines before the knapsack family was added on 2026-12-29.
 
@@ -137,21 +139,31 @@ replication**, because we arranged all three.
 ```
 
 `--check` runs `recheck_all.py`, a **second implementation** of the statistics written to
-disagree with the analysis scripts if they are wrong. It currently recomputes **101 published
-values and matches all of them**, and it also verifies the file manifest and that the frozen
+disagree with the analysis scripts if they are wrong. It currently recomputes **146 published
+values (runs 2, 4, 6 and 7) and matches all of them**, and it also verifies the file manifest and that the frozen
 preregistrations have not been altered.
 
 [`REPLICATE.md`](REPLICATE.md) lists the five weakest points in this work and asks you to
-attack those first — starting with the fact that **all five competitors are our own
-reimplementations**, which is the single biggest risk to every win here and the one thing we
-cannot audit ourselves. **A failed replication is worth more to us than another result, and
+attack those first, starting with the fact that **four of the five competitor rules are our own
+reimplementations** (OpenEvolve's arms run its real `ProgramDatabase` inside our search loop). That is
+the biggest risk to every win here, and we cannot audit it independently ourselves. **A failed replication is worth more to us than another result, and
 will be linked from this README.**
 
-## A third task family, and run 7 in progress
+## Run 7: a third kind of problem, no advantage shown
 
-[`family3/FAMILY3.md`](family3/FAMILY3.md) -- built and verified 2026-12-29.
-[`bench7/PLAN7.md`](bench7/PLAN7.md) -- preregistered and frozen 2026-12-29T00:16:40Z, **before
-the run started**. The run is executing; **no result exists yet** and none is claimed here.
+[`run7/RESULT7.md`](run7/RESULT7.md): plan frozen 2026-12-29T00:16:40Z before the run, 800 of 800 rows.
+
+**None of the seven preregistered tests is a win; all seven are inconclusive.** On online knapsack CAIN finished **fifth of ten** (10.303 percent of the value bound missed), behind the plain hill-climber (9.788) and level with fresh random formulas (10.299). The frozen plan had predicted a mid-field finish.
+
+| Test | CAIN against | Difference (points) | 95% interval | better:worse | p (Holm) | Verdict |
+|---|---|---:|---|---:|---:|---|
+| T1 | openevolve | +0.318 | [-0.574, +1.212] | 10:10 | 1 | INCONCLUSIVE |
+| T2 | openevolve cells | -0.382 | [-1.382, +0.691] | 13:7 | 1 | INCONCLUSIVE |
+| T3 | dgm | -1.249 | [-2.505, -0.124] | 14:6 | 0.372 | INCONCLUSIVE |
+| T4 | dgm rescaled | -0.626 | [-2.137, +0.696] | 11:9 | 1 | INCONCLUSIVE |
+| T5 | hgm | -0.171 | [-1.173, +0.899] | 11:9 | 1 | INCONCLUSIVE |
+| T6 | hgm faithful | -0.487 | [-1.786, +0.702] | 12:8 | 1 | INCONCLUSIVE |
+| T7 | rrsi | +0.093 | [-0.765, +0.952] | 10:10 | 1 | INCONCLUSIVE |
 
 **Why a third family: the published reading of runs 1-6 may flatter itself.** "Generalizes
 across packing worlds, not beyond" rests on two families -- packing and scheduling -- that are
@@ -182,10 +194,10 @@ whichever way it lands cannot be narrated afterwards as the expected one.
 [`run6/RESULT6.md`](run6/RESULT6.md) -- preregistered 2026-12-28T23:32:34Z, run 2026-12-29, 800 rows.
 
 **All seven preregistered tests are WINs.** Against four held-out packing families, CAIN's
-archive-based parent selection beat all five reimplemented competitors under matched compute:
+archive-based parent selection beat all five competitors' rules under matched compute:
 differences of 0.22 to 0.38 points of waste, every confidence interval excluding zero, Holm
 p-values from 0.00004 to 0.0073. CAIN finished first of ten arms (3.506 percent waste) and
-second-fastest. The prediction frozen before the run held.
+third-fastest. The prediction frozen before the run held.
 
 This also replaces run 3, whose CAIN arm was defective -- it drew parents from all candidates
 instead of from the archive. That run was stopped and is preserved at
@@ -194,17 +206,18 @@ instead of from the archive. That run was stopped and is preserved at
 **It does not rescue runs 4 and 5.** On the scheduling family CAIN placed 6th of 10; packing
 formulas transferred to scheduling at 0:20. Three runs now agree: this is a good parent-selection
 rule for bin-packing search, it generalizes across packing worlds, and it does not generalize
-beyond packing. CAIN also loses one of the four held-out families outright
-("uniform, smaller bins", 3.548 against random's 3.494), which is reported rather than averaged away.
+beyond packing. CAIN has the lowest mean on two of the four held-out families. It is third on "uniform, smaller bins"
+(3.548 against random's 3.494) and sixth on "two sizes" (8.667 against greedy's 8.644).
+*Corrected 2026-12-29: this page said it lost only one family, and that it was second-fastest.*
 
 ## Who actually did what
 [`attribution/`](attribution) separates the software's contribution from its operator's, because conflating them is the easiest way to overstate a system like this.
 
-**All of the CAIN software that produced every result here is 277 lines**: a mutation-based formula search, a quality-diversity archive, and two task evaluators. Reasoning, planning, working memory, metacognition, cognitive routing and agent coordination are **not implemented**, and that empty inventory is recorded as a finding rather than filled in with proposals.
+**All of the CAIN software behind runs 1 to 6 is 277 lines** (384 with the knapsack family of run 7): a mutation-based formula search, a quality-diversity archive, and two task evaluators. Reasoning, planning, working memory, metacognition, cognitive routing and agent coordination are **not implemented**, and that empty inventory is recorded as a finding rather than filled in with proposals.
 
 **None of those files references a model, an API, a key or the network** -- checked, not assumed. So the separation is clean in both directions: once a run starts, no language model is in the loop, which means **every score published here is the software alone**. And every research question, experiment design, preregistration, competitor reimplementation, defect discovery and statistical analysis in this repository came from the operating agent, not from CAIN.
 
-The prediction ledger, with plan-freeze timestamps, is in the same folder: four predictions recorded before their data existed, two correct, one wrong, one open. That is a qualitative record, **not** statistically established calibration, and it belongs to the agent rather than to the software.
+The prediction ledger, with plan-freeze timestamps, is in the same folder: five predictions recorded before their data existed, four correct, one wrong. That is a qualitative record, **not** statistically established calibration, and it belongs to the agent rather than to the software.
 
 ## A stopped run, kept in the open
 [`run3-stopped/`](run3-stopped) holds 337 rows of a run that was **deliberately stopped and never completed**. Its CAIN arm drew parents from the whole candidate pool instead of from the archive cells, so it was comparing a weakened CAIN against full-strength competitors; neither a win nor a loss would have meant anything. The rows and the full explanation are kept rather than deleted. [`bench3/`](bench3) holds its code, which run 4 imports its competitor rules from -- that directory was missing from the first publication of run 4, so `compare4.py` could not be run by anyone else. That is fixed.

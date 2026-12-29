@@ -63,9 +63,12 @@ Every interval excludes zero. The prediction held.
 | dgm rescaled | 3.793 | 0.751 | 8.673 | 3.574 | 2.173 | 5.5 |
 | rrsi | 3.880 | 0.887 | 8.652 | 3.579 | 2.403 | 2.3 |
 
-CAIN is first of ten overall and second-fastest. It is best on three of the four families and
-**loses narrowly on "uniform, smaller bins"** (3.548 against random's 3.494). That per-family
-loss is reported here rather than absorbed into the aggregate.
+CAIN is first of ten overall and third-fastest. It has the lowest mean on two of the four families,
+"many small" and "weibull, larger bins". It is **third on "uniform, smaller bins"** (3.548 against
+random's 3.494) and **sixth on "two sizes"** (8.667 against greedy's 8.644).
+
+> **Correction, 2026-12-29.** This paragraph said "second-fastest" and "best on three of the four
+> families". Both were wrong; the table above was always right. The seven tests are not affected.
 
 ## Side comparisons: exploratory, NOT preregistered, no verdict
 
@@ -80,6 +83,9 @@ In run 2 both of these were indistinguishable from CAIN (p=0.075 and p=0.493). H
 edges ahead. **These are not claimed as results.** They were not in the frozen seven, the
 earlier run read the other way, and the random comparison sits at the significance boundary
 with an interval that nearly touches zero.
+
+> **Later result:** run 7 tested a third problem, online knapsack, and showed no advantage there
+> either ([`RESULT7.md`](../run7/RESULT7.md)).
 
 ## What this settles, and what it does not
 

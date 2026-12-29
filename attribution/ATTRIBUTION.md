@@ -85,3 +85,9 @@ Plus two published errors corrected in public: RSI4S recorded as "no repository 
 **The directives since 04 ask CAIN-42 to become a research system. Today it was the instrument, not the researcher.** That is not a criticism of the work -- the instrument is sound, reproducible and produced five real results. But a 277-line formula search operated by a language model is not an autonomous research system, and the gap is not closed by building more architecture documents on top of it.
 
 AGI: **NOT_ESTABLISHED.** RSI: **EXPERIMENTAL.** Independent external replications: **0.**
+
+## Update, 29 December 2026
+- The PLAN6 prediction, listed above as pending, was correct: the wins held on the four new packing families.
+- PLAN7 (frozen 2026-12-29T00:16:40Z) predicted a mid-field finish on online knapsack. Also correct: fifth of ten, no test won.
+- The ledger now has five predictions, four correct and one wrong. That is still too few to show calibration, and the predictions are the agent's, not the software's.
+- With the knapsack evaluator the CAIN software is 384 lines, not 277.

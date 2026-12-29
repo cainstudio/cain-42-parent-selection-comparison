@@ -42,9 +42,9 @@ The published runners are frozen and cannot be edited, so a rerun without openev
 is NOT the preregistered comparison. Your options:
 
   1. Install it, and get the real ten-arm result:
-         pip install openevolve
-     or clone https://github.com/algorithmicsuperintelligence/openevolve and put it
-     on PYTHONPATH. Re-run this command afterwards.
+         pip install "git+https://github.com/algorithmicsuperintelligence/openevolve@e01390d5de247f74ad12d83c147a063e5819f632"
+     This is the exact commit our runs used. The PyPI release 0.4.2 has different code
+     in the part we use, and we have not tested whether it gives the same numbers.
 
   2. Offline or sealed machine: run eight arms instead, which gives five of the seven
      tests, with Holm over five rather than seven. The corrected p-values are then NOT
@@ -54,12 +54,12 @@ is NOT the preregistered comparison. Your options:
      (BENCH is bench6 or bench7.)
 
 We previously stated that "the other eight run without it". That was wrong: the worker
-pool aborts at the first openevolve job and the whole run fails. Found by an outside
-test on 2026-12-29 and corrected here.
+pool aborts at the first openevolve job and the whole run fails. Found by
+another AI session of this same project on 2026-12-29, and corrected here.
 EOT
         exit 1
     fi
-    echo "Rerunning $run from scratch into $out. This takes hours."
+    echo "Rerunning $run from scratch into $out. Run 6 took us 34 minutes and run 7 took 104, with 3 workers."
     echo "The preregistration is checked first; if it has been altered, nothing runs."
     ( cd "$bench" && sha256sum -c FROZEN*.sha256 --quiet \
       && WORKERS=${WORKERS:-3} $PY "$cmp" "$out" && $PY "$an" "$out" )

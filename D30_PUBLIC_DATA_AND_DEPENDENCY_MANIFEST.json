@@ -26,12 +26,12 @@
    "openevolve"
   ],
   "gcc_note": "search.py compiles pack.c once with gcc -O2 -shared -fPIC. The bin-packing inner loop is 11 lines of C. Nothing else is compiled.",
-  "openevolve_note": "CORRECTED 2026-12-29. This file previously said the other eight arms run without openevolve. That was FALSE: the worker pool aborts at the first openevolve job and the whole rerun fails with ModuleNotFoundError. Found by an outside test on an anonymous clone at 6f42dc0 in a sealed offline room; confirmed by us. openevolve is REQUIRED for a faithful rerun: pip install openevolve, or clone algorithmicsuperintelligence/openevolve onto PYTHONPATH. competitors/ is not vendored in this repository. For an offline machine, rerun_without_openevolve.py runs eight arms, which gives five of the seven tests with Holm over five: not comparable with the published numbers and not a replication of them."
+  "openevolve_note": "CORRECTED 2026-12-29. This file previously said the other eight arms run without openevolve. That was FALSE: the worker pool aborts at the first openevolve job and the whole rerun fails with ModuleNotFoundError. Found by another AI session of this same project, working on the same server, using an anonymous clone at 6f42dc0 in a sealed offline room; that is an internal check. openevolve is REQUIRED for a faithful rerun: use commit e01390d5de247f74ad12d83c147a063e5819f632, which all runs used. PyPI release 0.4.2 differs in database.py and config.py and is untested here. competitors/ is not vendored in this repository. For an offline machine, rerun_without_openevolve.py runs eight arms, which gives five of the seven tests with Holm over five: not comparable with the published numbers and not a replication of them."
  },
  "version_sensitivity": {
   "tested": "PARTIALLY",
-  "statement": "The ANALYSIS has now been checked under a second environment: an outside test reports REPLICATE.sh --check passing 101 of 101 under numpy 2.6.0 + scipy 1.18.1 as well as under numpy 2.3.3 + scipy 1.16.2. That covers the statistics only. Whether the EXPERIMENTS reproduce under other versions is still untested; numpy's PCG64 generator is where a change would move the raw rows. Report your versions if a rerun differs.",
-  "deterministic": "Each row is deterministic in (task, world, arm) given the seed. Worker count does not affect any row. Row ORDER in rows.jsonl depends on worker scheduling; the analysis is order-independent."
+  "statement": "Internal checks only, same machine, same Python 3.14.4. With numpy 2.6.0 + scipy 1.18.1 the published statistics of runs 2, 4 and 6 matched (101 of 101), and eight of run 6's 800 rows, one per arm without OpenEvolve, were recomputed identically. Other rows, processors and Python versions are untested.",
+  "deterministic": "Eight arms are deterministic in (task, world, arm) given the seed: 16 of 16 recomputed run 6 rows identical on 2026-12-29. The two OpenEvolve arms are NOT: see REPLICATE.md. Until 2026-12-29 this field said every row is deterministic; that was wrong. Worker count does not affect the eight deterministic arms, and the analysis does not depend on row order."
  },
  "what_is_NOT_required": [
   "Any CAIN-42 private repository.",
@@ -47,13 +47,14 @@
   "independent_external_replications": 0,
   "counter_rule": "An external replication is counted only after the work has actually been done by someone unaffiliated and its evidence examined. Publishing a package and inviting replication counts as neither."
  },
- "defects_found_by_others": [
+ "defects_found_by_other_internal_sessions": [
   {
    "date": "2026-12-29",
-   "found_by": "an outside test, not us",
+   "found_by": "another AI session of this same project, working on the same server, using an anonymous clone at 6f42dc0 in a sealed offline room",
    "defect": "./REPLICATE.sh --rerun run6 exits 1 with ModuleNotFoundError: openevolve; the published claim that eight arms still run was false.",
    "status": "CORRECTED: fail-fast check with instructions, an eight-arm offline fallback clearly marked as not the preregistered comparison, and the false claim retracted in REPLICATE.md and here.",
-   "note": "This is the first defect in this work found from outside it. REPLICATE.md asked for exactly this and it is more valuable than another result."
+   "note": "Published until 2026-12-29 as 'found from outside'. That was wrong: it was an internal check."
   }
- ]
+ ],
+ "defects_found_by_outsiders": 0
 }

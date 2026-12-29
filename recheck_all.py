@@ -42,7 +42,7 @@ def say(ok, what, got, want):
         bad += 1
         print(f"   MISMATCH  {what}: recomputed {got}, published {want}")
 
-for run in ("run2", "run4", "run6"):
+for run in ("run2", "run4", "run6", "run7"):
     f = HERE / run / "analysis.json"
     if not f.exists(): continue
     pub = json.loads(f.read_text())
