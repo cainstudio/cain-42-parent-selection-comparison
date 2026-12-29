@@ -49,8 +49,21 @@ records what produced every published number: **Python 3.14.4, numpy 2.3.3, scip
 x86_64 Linux, no GPU, 6 processors.**
 
 `--check` needs only python3, numpy and scipy. A rerun also needs gcc, because `search.py` compiles
-an 11-line C inner loop once. Two of the ten arms need the real `openevolve` package; the other
-eight run without it.
+an 11-line C inner loop once, **and the real `openevolve` package**, which is not vendored here:
+`pip install openevolve`, or clone
+[algorithmicsuperintelligence/openevolve](https://github.com/algorithmicsuperintelligence/openevolve)
+onto your PYTHONPATH.
+
+> **Correction, 2026-12-29.** This file previously said that without openevolve "the other eight
+> run without it". **That was false.** The worker pool aborts at the first openevolve job and the
+> entire rerun fails with `ModuleNotFoundError`. An outside test on an anonymous clone at `6f42dc0`,
+> in a sealed offline room, found this; we confirmed it. `./REPLICATE.sh --rerun` now checks for
+> openevolve up front and explains the options instead of failing deep inside the pool.
+>
+> For an offline machine, `rerun_without_openevolve.py` runs the remaining eight arms. That yields
+> **five of the seven tests with Holm over five**, so its corrected p-values are **not comparable**
+> with the published ones and it is **not a replication of the published result**. Both the script
+> and its analyser say so in their own output.
 
 **We have not tested whether other numpy or scipy versions reproduce these numbers.**
 `scipy.stats.wilcoxon` and numpy's PCG64 generator are where a version change could alter a result.

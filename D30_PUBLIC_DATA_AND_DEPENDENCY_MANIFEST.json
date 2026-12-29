@@ -22,14 +22,15 @@
    "python3",
    "numpy",
    "scipy",
-   "gcc"
+   "gcc",
+   "openevolve"
   ],
   "gcc_note": "search.py compiles pack.c once with gcc -O2 -shared -fPIC. The bin-packing inner loop is 11 lines of C. Nothing else is compiled.",
-  "openevolve_note": "The openevolve and openevolve cells arms import the real openevolve ProgramDatabase from competitors/algorithmicsuperintelligence_openevolve. Without it, eight of the ten arms still run; those two do not."
+  "openevolve_note": "CORRECTED 2026-12-29. This file previously said the other eight arms run without openevolve. That was FALSE: the worker pool aborts at the first openevolve job and the whole rerun fails with ModuleNotFoundError. Found by an outside test on an anonymous clone at 6f42dc0 in a sealed offline room; confirmed by us. openevolve is REQUIRED for a faithful rerun: pip install openevolve, or clone algorithmicsuperintelligence/openevolve onto PYTHONPATH. competitors/ is not vendored in this repository. For an offline machine, rerun_without_openevolve.py runs eight arms, which gives five of the seven tests with Holm over five: not comparable with the published numbers and not a replication of them."
  },
  "version_sensitivity": {
-  "tested": false,
-  "statement": "We have NOT tested whether other versions of numpy or scipy reproduce these numbers. scipy.stats.wilcoxon and numpy's PCG64 generator are the two places a version change could alter results. If your rerun differs, record your versions in the issue: a version-dependent result is itself a finding and we would want to know.",
+  "tested": "PARTIALLY",
+  "statement": "The ANALYSIS has now been checked under a second environment: an outside test reports REPLICATE.sh --check passing 101 of 101 under numpy 2.6.0 + scipy 1.18.1 as well as under numpy 2.3.3 + scipy 1.16.2. That covers the statistics only. Whether the EXPERIMENTS reproduce under other versions is still untested; numpy's PCG64 generator is where a change would move the raw rows. Report your versions if a rerun differs.",
   "deterministic": "Each row is deterministic in (task, world, arm) given the seed. Worker count does not affect any row. Row ORDER in rows.jsonl depends on worker scheduling; the analysis is order-independent."
  },
  "what_is_NOT_required": [
@@ -45,5 +46,14 @@
   "independent_computational_reproductions": 0,
   "independent_external_replications": 0,
   "counter_rule": "An external replication is counted only after the work has actually been done by someone unaffiliated and its evidence examined. Publishing a package and inviting replication counts as neither."
- }
+ },
+ "defects_found_by_others": [
+  {
+   "date": "2026-12-29",
+   "found_by": "an outside test, not us",
+   "defect": "./REPLICATE.sh --rerun run6 exits 1 with ModuleNotFoundError: openevolve; the published claim that eight arms still run was false.",
+   "status": "CORRECTED: fail-fast check with instructions, an eight-arm offline fallback clearly marked as not the preregistered comparison, and the false claim retracted in REPLICATE.md and here.",
+   "note": "This is the first defect in this work found from outside it. REPLICATE.md asked for exactly this and it is more valuable than another result."
+  }
+ ]
 }

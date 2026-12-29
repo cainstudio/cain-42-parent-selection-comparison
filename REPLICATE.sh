@@ -33,6 +33,32 @@ case "${1:---check}" in
        echo "each holds its own runner and its command is in its RESULT or PLAN file." ; exit 2 ;;
     esac
     out=../rerun-$run-$(date -u +%Y%m%dT%H%M%SZ)
+    # Fail fast and say why, instead of dying inside the worker pool after wasting time.
+    if ! $PY -c "import openevolve" 2>/dev/null; then
+        cat <<'EOT'
+openevolve is not installed, and two of the ten arms need it.
+
+The published runners are frozen and cannot be edited, so a rerun without openevolve
+is NOT the preregistered comparison. Your options:
+
+  1. Install it, and get the real ten-arm result:
+         pip install openevolve
+     or clone https://github.com/algorithmicsuperintelligence/openevolve and put it
+     on PYTHONPATH. Re-run this command afterwards.
+
+  2. Offline or sealed machine: run eight arms instead, which gives five of the seven
+     tests, with Holm over five rather than seven. The corrected p-values are then NOT
+     comparable with the published ones.
+         python3 rerun_without_openevolve.py BENCH OUT
+         python3 analyse_without_openevolve.py OUT
+     (BENCH is bench6 or bench7.)
+
+We previously stated that "the other eight run without it". That was wrong: the worker
+pool aborts at the first openevolve job and the whole run fails. Found by an outside
+test on 2026-12-29 and corrected here.
+EOT
+        exit 1
+    fi
     echo "Rerunning $run from scratch into $out. This takes hours."
     echo "The preregistration is checked first; if it has been altered, nothing runs."
     ( cd "$bench" && sha256sum -c FROZEN*.sha256 --quiet \
