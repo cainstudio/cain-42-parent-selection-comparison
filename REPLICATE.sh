@@ -13,7 +13,7 @@ case "${1:---check}" in
         echo "SHA256SUMS: MISMATCH -- files differ from what was published"; exit 1; }
     echo
     echo "== frozen preregistrations =="
-    for d in bench bench2 family2 transfer bench6 bench7; do
+    for d in bench bench2 family2 transfer bench6 bench7 bench8; do
         ( cd "$d" && sha256sum -c FROZEN*.sha256 --quiet \
           && echo "$d: preregistration intact, $(cat FROZEN*_AT ../FROZEN_AT 2>/dev/null | head -1)" ) \
           || { echo "$d: PREREGISTRATION ALTERED"; exit 1; }

@@ -47,12 +47,14 @@
   {
    "id": "C3",
    "claim": "The same rule has an advantage on weighted-tardiness scheduling.",
-   "status": "REJECTED",
+   "status": "CHALLENGED",
    "evidence": [
     "family2/RESULT4.md"
    ],
-   "limits": "One of seven tests won, sixth of ten. Not shown, which is not the same as shown to be absent.",
-   "history": []
+   "limits": "One of seven tests won, sixth of ten. Not shown, which is not the same as shown to be absent. The archive's second axis was the score itself, which may have handicapped CAIN; run 8 tests this.",
+   "history": [
+    "2026-12-29: REJECTED changed to CHALLENGED by ourselves, because of the axis used in run 4. No new data yet."
+   ]
   },
   {
    "id": "C4",
@@ -62,7 +64,7 @@
     "bench7/PLAN7.md",
     "run7/RESULT7.md"
    ],
-   "limits": "None of seven tests won, fifth of ten. Not shown, which is not the same as shown to be absent.",
+   "limits": "None of seven tests won, fifth of ten. Not shown, which is not the same as shown to be absent. The archive's second axis there was the final fill, which hardly differs between good rules; run 8 tests this too.",
    "history": []
   },
   {

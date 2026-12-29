@@ -1,4 +1,7 @@
 # The seven wins did not survive a change of domain. Run 4, 28 December 2026
+
+> **Weakness, found by us on 2026-12-29, after publication.** In run 4 the archive sorted its candidates by formula size and **by the score itself**, not by a behaviour as in packing. It therefore kept bad candidates on purpose and drew parents from them. The same axis was used by the "openevolve cells" arm. Nothing below has been changed. The statements that the advantage is a property of bin packing are too strong until run 8 ([`PLAN8.md`](../bench8/PLAN8.md)) has tested this.
+
 400 rows, 1,000 measured candidates per arm per task, frozen files unchanged, 1,438 seconds. Plan frozen at 22:53:07Z, before the run. Score: weighted tardiness as a percent of WSPT. Lower is better.
 
 ## The seven planned tests: one win, six inconclusive

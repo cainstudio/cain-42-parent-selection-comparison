@@ -4,7 +4,9 @@ Frozen head-to-head comparisons between the parent-selection rules of **CAIN-42*
 
 **On bin packing: seven preregistered tests, seven wins.** Run 1 (`bench/`, `run1/`) tested OpenEvolve and the Darwin Gödel Machine; run 2 (`bench2/`, `run2/`) tested the two mechanisms a census of 30 RSI systems judged strongest -- the **Huxley-Gödel Machine's** lineage rule at both settings and **RRSI's** regularized acceptance rule.
 
-**On a second problem: one of seven, and CAIN finishes sixth of ten arms.** Run 4 (`family2/`, `run4/`) repeated all seven tests on weighted-tardiness scheduling, a domain no arm was tuned on. **The advantage is specific to bin packing.**
+**On a second problem: one of seven, and CAIN finishes sixth of ten arms.** Run 4 (`family2/`, `run4/`) repeated all seven tests on weighted-tardiness scheduling, a domain no arm was tuned on. No advantage was shown there.
+
+> **Weakness in run 4, found by us on 2026-12-29.** In run 4 the archive sorted its candidates by formula size and **by the score itself**, not by a behaviour as in packing. It therefore kept bad candidates on purpose and drew parents from them. The same axis was used by the "openevolve cells" arm. The numbers are correct, but run 4 may have handicapped CAIN, so "the advantage is specific to bin packing", as this page said until now, was too strong. Run 8 ([`bench8/PLAN8.md`](bench8/PLAN8.md)) tests whether this matters. **Its plan is frozen and published before the run; there is no result yet.**
 
 **On a third problem: none of seven, fifth of ten.** Run 7 (`bench7/`, `run7/`) used online knapsack, which has a different structure. All seven tests are inconclusive. See [`run7/RESULT7.md`](run7/RESULT7.md).
 
