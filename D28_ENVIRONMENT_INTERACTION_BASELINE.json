@@ -1,0 +1,134 @@
+{
+ "directive": "D28 Phase 0",
+ "produced": "2026-12-29",
+ "method": "grep and wc over the published code, plus direct measurement of the host. No status below is asserted from documentation; each names how it was checked.",
+ "scope_note": "This covers the published evidence tree only. The CAIN-42 engine, approval gate, prompt firewall, containment and MCPGate are private and were not inspected here; external audits record them as not auditable. Nothing published depends on them.",
+ "code_measured": {
+  "search.py": 97,
+  "archive.py": 51,
+  "pack.c": 11,
+  "schedule.py": 64,
+  "anyfamily.py": 54,
+  "knapsack.py": 107,
+  "total_lines": 384,
+  "note": "384 lines across three task families. Was 277 before the knapsack family was added on 2026-12-29. This is the entirety of the software that produced every published result."
+ },
+ "capabilities": {
+  "reasoning_and_planning": {
+   "status": "NOT_AVAILABLE",
+   "evidence": "grep: no planner, no solver, no inference engine in the 384 lines",
+   "note": "The search loop picks a parent and mutates a formula. That is not planning."
+  },
+  "agent_orchestration": {
+   "status": "NOT_AVAILABLE",
+   "evidence": "single process; ProcessPoolExecutor only, for parallel independent rows",
+   "note": "Parallel workers are not agents: they never communicate."
+  },
+  "tool_execution": {
+   "status": "NOT_AVAILABLE",
+   "evidence": "grep for subprocess/exec in the engines: only the one-time gcc compile of pack.c",
+   "note": ""
+  },
+  "browser_or_computer_use": {
+   "status": "NOT_AVAILABLE",
+   "evidence": "grep selenium|playwright|puppeteer|webdriver: 0 files",
+   "note": ""
+  },
+  "vision_and_multimodal": {
+   "status": "NOT_AVAILABLE",
+   "evidence": "grep cv2|PIL|torchvision|opencv|camera|sensor: 0 files",
+   "note": ""
+  },
+  "structured_observation": {
+   "status": "PARTIALLY_IMPLEMENTED",
+   "evidence": "each task evaluator returns (score, behaviour cell, descriptor)",
+   "note": "A scalar score and two behaviour coordinates. Not an environment observation."
+  },
+  "simulation_environments": {
+   "status": "NOT_AVAILABLE",
+   "evidence": "grep gym|gymnasium|mujoco|pybullet|habitat|isaac: 0 files",
+   "note": "The task families are deterministic scorers, not interactive environments: there is no state to act on between steps that an external policy could see."
+  },
+  "robotics": {
+   "status": "NOT_AVAILABLE",
+   "evidence": "grep rospy|ros2|moveit|robot: 0 files",
+   "note": "No hardware of any kind."
+  },
+  "state_estimation": {
+   "status": "NOT_AVAILABLE",
+   "evidence": "no filter, no tracker, no estimator in the code",
+   "note": ""
+  },
+  "world_model": {
+   "status": "NOT_AVAILABLE",
+   "evidence": "no transition model, no dynamics model, no predictor",
+   "note": ""
+  },
+  "reinforcement_learning": {
+   "status": "NOT_AVAILABLE",
+   "evidence": "grep torch|tensorflow|jax|stable_baselines|rllib: 0 files",
+   "note": "The search is mutation plus selection, not RL: there is no policy, no value function and no reward signal over time."
+  },
+  "action_authorization": {
+   "status": "NOT_AVAILABLE",
+   "evidence": "absent from the published tree",
+   "note": "The published code takes no actions to authorize: it computes scores."
+  },
+  "mcpgate": {
+   "status": "NOT_TESTED",
+   "evidence": "private repository, not auditable (Grokbot Scan 14 and later)",
+   "note": "Out of scope here and nothing published depends on it."
+  },
+  "clawx": {
+   "status": "NOT_TESTED",
+   "evidence": "private repository, not auditable",
+   "note": "As above."
+  },
+  "network_access_from_code": {
+   "status": "NOT_AVAILABLE",
+   "evidence": "grep requests|urllib|http|socket|openai|anthropic: 0 files",
+   "note": "Verified absent. This is why every published score is the software alone, with no language model in the loop once a run starts."
+  },
+  "compute_budget": {
+   "status": "IMPLEMENTED_AND_VERIFIED",
+   "evidence": "measured on the host: 6 processors, 15 GB RAM (10 GB available), 300 GB disk (56 GB free), no GPU device present",
+   "note": "No GPU. Every published result was produced on CPU."
+  }
+ },
+ "gates": {
+  "D28-G01": {
+   "status": "PASS",
+   "evidence": "this file",
+   "note": "The baseline exists and is almost entirely NOT_AVAILABLE."
+  },
+  "D28-G18": {
+   "status": "PASS",
+   "evidence": "no hardware, no simulator, no sensors",
+   "note": "Physical embodiment: NOT_AVAILABLE / NOT_TESTED, as the directive requires."
+  },
+  "D28-G20": {
+   "status": "PASS",
+   "evidence": "REPLICATE.md, attribution/, run4/, run5/, run3-stopped/",
+   "note": "Public claims name the five weakest points, publish two negative results, and preserve a defective run as a defect."
+  },
+  "D28-G19": {
+   "status": "PASS",
+   "evidence": "run6/RESULT6.md and run4, run5",
+   "note": "Satisfied by the second clause: measurable improvement on packing, with the negative results published beside it. No integration was performed."
+  },
+  "_all_other_gates": {
+   "status": "NOT_TESTED",
+   "note": "G02-G17 require perception, world models, planners, closed-loop control and experience learning. None exists. Building them to close gates would be inventing the capabilities this directive's Phase 0 forbids inventing."
+  }
+ },
+ "highest_value_opportunity": "Not in this directive's subject area. The binding constraint on this work is that independent scientific replications stand at 0. One outside rerun of run 6 is worth more than any component listed above.",
+ "status_disclosures": {
+  "AGI": "NOT ESTABLISHED",
+  "RSI": "EXPERIMENTAL",
+  "LEVEL_E": "NOT ESTABLISHED",
+  "independent_external_replications": 0,
+  "signed_verifications": 3,
+  "signed_verifications_note": "A paid review, the owner's own signed run, and a commissioned AI audit. None is an independent scientific replication.",
+  "latest_external_audit": "Grokbot Scan 16, verdict QUALIFIED (not a pass, not a certification)"
+ }
+}
