@@ -16,6 +16,10 @@ v = {(x["arm"], x["world"], x["task"]): 100 * x["hidden"] for x in R}
 col = lambda a: np.array([np.mean([v[a, w, t] for w in worlds]) for t in tasks])
 T = {"T3": "dgm", "T4": "dgm rescaled", "T5": "hgm", "T6": "hgm faithful", "T7": "rrsi"}
 d = {k: col("cain archive") - col(a) for k, a in T.items()}
+if len(tasks) < 6:
+    raise SystemExit(f"Only {len(tasks)} task(s) in this output. A signed-rank test needs more; the "
+                     f"frozen plans use 20. If you reduced TASKS for a smoke test, that worked -- the "
+                     f"rows are there -- but there is nothing to test yet. Re-run without TASKS set.")
 p = {k: float(wilcoxon(x).pvalue) for k, x in d.items()}
 holm = {}; top = 0.0
 for i, k in enumerate(sorted(p, key=p.get)): top = max(top, min(1, (5 - i) * p[k])); holm[k] = top

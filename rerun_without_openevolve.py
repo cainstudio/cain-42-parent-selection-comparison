@@ -15,7 +15,7 @@ To replicate the actual published result you need openevolve. See REPLICATE.md.
 The frozen files are not modified. This script imports the frozen runner and reuses its own
 `one()` unchanged, so every row it produces is computed by exactly the published code.
 """
-import importlib.util, json, sys, time
+import importlib.util, json, multiprocessing, sys, time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -36,7 +36,19 @@ print("NOT the preregistered ten-arm comparison. See this file's docstring.")
 out.mkdir(parents=True, exist_ok=False)
 jobs = [(n, w, a) for n in range(M.TASKS) for w in worlds for a in ARMS]
 t = time.time()
-with ProcessPoolExecutor(M.WORKERS) as pool, open(out / "rows.jsonl", "w") as f:
+# fork, so the workers inherit this module table. The frozen runner is loaded by file path and
+# a spawned or forkserver child cannot re-import it by name: that fails with ConnectionResetError.
+try:
+    ctx = multiprocessing.get_context("fork")
+except ValueError:                                   # no fork on this platform: run in-process
+    ctx = None
+if ctx is None:
+    print("fork unavailable: running single-process, which is slower but identical.")
+    rows = map(M.one, jobs)
+    with open(out / "rows.jsonl", "w") as f:
+        for k, x in enumerate(rows, 1): f.write(json.dumps(x) + "\n"); f.flush()
+    print("rows", k, "seconds", round(time.time() - t), "complete"); raise SystemExit
+with ProcessPoolExecutor(M.WORKERS, mp_context=ctx) as pool, open(out / "rows.jsonl", "w") as f:
     for k, x in enumerate(pool.map(M.one, jobs), 1):
         f.write(json.dumps(x) + "\n"); f.flush()
 print("rows", k, "seconds", round(time.time() - t), "complete")
