@@ -1,8 +1,12 @@
 # CAIN-42 beat five competing parent-selection rules on one problem, and the advantage did not generalise
 
-Frozen head-to-head comparisons between the parent-selection rules of **CAIN-42** and five competing systems, under matched budgets with everything else held equal.
+Frozen head-to-head comparisons between the parent-selection rules of **CAIN-42** and five competing systems, under matched budgets, with the same mutation operator and starting formula (one difference was overlooked, see the correction below).
 
 **On bin packing: seven preregistered tests, seven wins.** Run 1 (`bench/`, `run1/`) tested OpenEvolve and the Darwin Gödel Machine; run 2 (`bench2/`, `run2/`) tested the two mechanisms a census of 30 RSI systems judged strongest -- the **Huxley-Gödel Machine's** lineage rule at both settings and **RRSI's** regularized acceptance rule.
+
+**Run 6 repeated on fresh random numbers: seven of seven again (29 December 2026).** 40 tasks instead of 20, same project and same AI agent, so this is an internal repeat; independent replications stay at 0. CAIN also beat greedy (-0.12 points) and random formulas (-0.14). **But greedy and random formulas did better on average than all seven rival rules too: these rivals are easy to beat on this task.** See [`repeat6/RESULT.md`](repeat6/RESULT.md).
+
+> **Correction, 29 December 2026.** Several of our plans and pages say that only the choice of the parent differs. **That was wrong in runs 1, 2, 4, 6 and 7.** CAIN also took the second parent (for mixing two formulas) from its best kinds, while HGM, DGM and RRSI took it from all candidates. The repeat gave these five rules CAIN's second-parent rule as well: CAIN still won all five on the packing tasks of run 6. For the other runs this was not tested. The old plans stay as they were.
 
 **On a second problem: one of seven, and CAIN finishes sixth of ten arms.** Run 4 (`family2/`, `run4/`) repeated all seven tests on weighted-tardiness scheduling, a domain no arm was tuned on. No advantage was shown there.
 

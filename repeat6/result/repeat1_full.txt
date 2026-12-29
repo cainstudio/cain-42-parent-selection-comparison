@@ -1,0 +1,55 @@
+Scores recalculated from the formulas: 2720 of 2720 rows come out the same.
+
+A: the seven published tests
+  CAIN minus openevolve                 -0.272  [-0.347, -0.193]   better:worse 34:6  corrected p 0.00000  CAIN BETTER
+  CAIN minus openevolve cells           -0.232  [-0.304, -0.161]   better:worse 33:7  corrected p 0.00000  CAIN BETTER
+  CAIN minus dgm                        -0.218  [-0.29, -0.143]    better:worse 33:7  corrected p 0.00000  CAIN BETTER
+  CAIN minus dgm rescaled               -0.265  [-0.329, -0.201]   better:worse 36:4  corrected p 0.00000  CAIN BETTER
+  CAIN minus hgm                        -0.248  [-0.314, -0.182]   better:worse 34:6  corrected p 0.00000  CAIN BETTER
+  CAIN minus hgm faithful               -0.233  [-0.299, -0.166]   better:worse 32:8  corrected p 0.00000  CAIN BETTER
+  CAIN minus rrsi                       -0.357  [-0.404, -0.307]   better:worse 39:1  corrected p 0.00000  CAIN BETTER
+
+B: against the two simplest searches
+  CAIN minus greedy                     -0.117  [-0.187, -0.048]   better:worse 27:13  corrected p 0.00465  CAIN BETTER
+  CAIN minus random                     -0.141  [-0.214, -0.065]   better:worse 29:11  corrected p 0.00169  CAIN BETTER
+
+C: the seven tests without 'weibull, larger bins'
+  CAIN minus openevolve                 -0.122  [-0.178, -0.073]   better:worse 30:9  corrected p 0.00003  CAIN BETTER
+  CAIN minus openevolve cells           -0.104  [-0.147, -0.06]    better:worse 31:9  corrected p 0.00010  CAIN BETTER
+  CAIN minus dgm                        -0.088  [-0.126, -0.049]   better:worse 28:12  corrected p 0.00022  CAIN BETTER
+  CAIN minus dgm rescaled               -0.109  [-0.147, -0.069]   better:worse 34:6  corrected p 0.00002  CAIN BETTER
+  CAIN minus hgm                        -0.115  [-0.146, -0.081]   better:worse 36:3  corrected p 0.00000  CAIN BETTER
+  CAIN minus hgm faithful               -0.106  [-0.139, -0.072]   better:worse 33:7  corrected p 0.00000  CAIN BETTER
+  CAIN minus rrsi                       -0.171  [-0.196, -0.145]   better:worse 38:1  corrected p 0.00000  CAIN BETTER
+
+D: same rule for the second parent
+  CAIN minus dgm, cell mate             -0.190  [-0.268, -0.107]   better:worse 30:10  corrected p 0.00020  CAIN BETTER
+  CAIN minus dgm rescaled, cell mate    -0.215  [-0.278, -0.151]   better:worse 33:7  corrected p 0.00000  CAIN BETTER
+  CAIN minus hgm, cell mate             -0.222  [-0.289, -0.153]   better:worse 34:6  corrected p 0.00000  CAIN BETTER
+  CAIN minus hgm faithful, cell mate    -0.144  [-0.222, -0.06]    better:worse 32:8  corrected p 0.00143  CAIN BETTER
+  CAIN minus rrsi, cell mate            -0.348  [-0.398, -0.296]   better:worse 39:1  corrected p 0.00000  CAIN BETTER
+  CAIN minus cain rule, any mate        -0.054  [-0.131, 0.025]    better:worse 24:16  corrected p 0.18762  INCONCLUSIVE
+
+mean waste in percent
+  cain archive                 3.510  0.507  8.684  3.400  1.448
+  cain rule, cell mate         3.530  0.526  8.676  3.412  1.504
+  cain rule, any mate          3.563  0.495  8.703  3.479  1.576
+  greedy                       3.626  0.629  8.664  3.481  1.731
+  random                       3.651  0.565  8.691  3.470  1.879
+  hgm faithful, cell mate      3.653  0.599  8.703  3.523  1.789
+  dgm, cell mate               3.700  0.606  8.691  3.519  1.985
+  dgm rescaled, cell mate      3.725  0.595  8.685  3.522  2.097
+  dgm                          3.728  0.637  8.713  3.504  2.058
+  hgm, cell mate               3.732  0.707  8.688  3.512  2.021
+  openevolve cells             3.742  0.679  8.702  3.522  2.065
+  hgm faithful                 3.742  0.689  8.691  3.528  2.062
+  hgm                          3.758  0.698  8.704  3.533  2.097
+  dgm rescaled                 3.775  0.711  8.688  3.519  2.182
+  openevolve                   3.782  0.692  8.741  3.523  2.171
+  rrsi, cell mate              3.858  0.811  8.699  3.532  2.390
+  rrsi                         3.866  0.859  8.703  3.542  2.361
+
+Published mean differences, for comparison: {'openevolve': -0.229, 'openevolve cells': -0.24, 'dgm': -0.252, 'dgm rescaled': -0.287, 'hgm': -0.267, 'hgm faithful': -0.216, 'rrsi': -0.375, 'greedy': -0.194, 'random': -0.128} 
+Inside the range the original predicts: {'openevolve': True, 'openevolve cells': True, 'dgm': True, 'dgm rescaled': True, 'hgm': True, 'hgm faithful': True, 'rrsi': True, 'greedy': True, 'random': True} 
+
+Your run AGREES the published claim: 7 of 7 tests confirmed, 0 reversed.

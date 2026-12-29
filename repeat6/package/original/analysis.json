@@ -1,0 +1,184 @@
+{
+ "tests": {
+  "T1": {
+   "against": "openevolve",
+   "difference_points": -0.229,
+   "interval": [
+    -0.34,
+    -0.106
+   ],
+   "cain_better:worse": [
+    17,
+    3
+   ],
+   "p_corrected": 0.00596,
+   "verdict": "WIN"
+  },
+  "T2": {
+   "against": "openevolve cells",
+   "difference_points": -0.24,
+   "interval": [
+    -0.355,
+    -0.112
+   ],
+   "cain_better:worse": [
+    16,
+    4
+   ],
+   "p_corrected": 0.00731,
+   "verdict": "WIN"
+  },
+  "T3": {
+   "against": "dgm",
+   "difference_points": -0.252,
+   "interval": [
+    -0.338,
+    -0.163
+   ],
+   "cain_better:worse": [
+    17,
+    3
+   ],
+   "p_corrected": 0.00029,
+   "verdict": "WIN"
+  },
+  "T4": {
+   "against": "dgm rescaled",
+   "difference_points": -0.287,
+   "interval": [
+    -0.381,
+    -0.178
+   ],
+   "cain_better:worse": [
+    17,
+    3
+   ],
+   "p_corrected": 0.00105,
+   "verdict": "WIN"
+  },
+  "T5": {
+   "against": "hgm",
+   "difference_points": -0.267,
+   "interval": [
+    -0.377,
+    -0.147
+   ],
+   "cain_better:worse": [
+    17,
+    3
+   ],
+   "p_corrected": 0.00105,
+   "verdict": "WIN"
+  },
+  "T6": {
+   "against": "hgm faithful",
+   "difference_points": -0.216,
+   "interval": [
+    -0.334,
+    -0.08
+   ],
+   "cain_better:worse": [
+    16,
+    4
+   ],
+   "p_corrected": 0.00731,
+   "verdict": "WIN"
+  },
+  "T7": {
+   "against": "rrsi",
+   "difference_points": -0.375,
+   "interval": [
+    -0.445,
+    -0.294
+   ],
+   "cain_better:worse": [
+    19,
+    1
+   ],
+   "p_corrected": 4e-05,
+   "verdict": "WIN"
+  }
+ },
+ "waste_percent": {
+  "cain archive": {
+   "both": 3.506,
+   "many small": 0.485,
+   "two sizes": 8.667,
+   "uniform, smaller bins": 3.548,
+   "weibull, larger bins": 1.322,
+   "seconds": 4.0
+  },
+  "greedy": {
+   "both": 3.7,
+   "many small": 0.598,
+   "two sizes": 8.644,
+   "uniform, smaller bins": 3.518,
+   "weibull, larger bins": 2.039,
+   "seconds": 4.4
+  },
+  "random": {
+   "both": 3.634,
+   "many small": 0.613,
+   "two sizes": 8.673,
+   "uniform, smaller bins": 3.494,
+   "weibull, larger bins": 1.756,
+   "seconds": 3.5
+  },
+  "hgm": {
+   "both": 3.772,
+   "many small": 0.799,
+   "two sizes": 8.691,
+   "uniform, smaller bins": 3.57,
+   "weibull, larger bins": 2.03,
+   "seconds": 6.0
+  },
+  "hgm faithful": {
+   "both": 3.721,
+   "many small": 0.719,
+   "two sizes": 8.653,
+   "uniform, smaller bins": 3.557,
+   "weibull, larger bins": 1.956,
+   "seconds": 6.5
+  },
+  "rrsi": {
+   "both": 3.88,
+   "many small": 0.887,
+   "two sizes": 8.652,
+   "uniform, smaller bins": 3.579,
+   "weibull, larger bins": 2.403,
+   "seconds": 2.3
+  },
+  "dgm": {
+   "both": 3.757,
+   "many small": 0.761,
+   "two sizes": 8.661,
+   "uniform, smaller bins": 3.556,
+   "weibull, larger bins": 2.051,
+   "seconds": 5.1
+  },
+  "dgm rescaled": {
+   "both": 3.793,
+   "many small": 0.751,
+   "two sizes": 8.673,
+   "uniform, smaller bins": 3.574,
+   "weibull, larger bins": 2.173,
+   "seconds": 5.5
+  },
+  "openevolve": {
+   "both": 3.735,
+   "many small": 0.743,
+   "two sizes": 8.652,
+   "uniform, smaller bins": 3.584,
+   "weibull, larger bins": 1.961,
+   "seconds": 12.4
+  },
+  "openevolve cells": {
+   "both": 3.745,
+   "many small": 0.645,
+   "two sizes": 8.757,
+   "uniform, smaller bins": 3.569,
+   "weibull, larger bins": 2.01,
+   "seconds": 26.6
+  }
+ }
+}
