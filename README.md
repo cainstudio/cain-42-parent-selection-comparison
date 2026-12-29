@@ -108,6 +108,36 @@ Greedy and random were not among the four preregistered tests, so they get no ve
 - **One run.** 40 tasks x 2 worlds, seeds from 130,000,000. No repeat with fresh seeds yet.
 - **The OpenEvolve arms do not reproduce exactly from the same seed**, found during review of this run. Their database draws on state we do not control from the seed, so those two columns move a little between runs. The CAIN, DGM, greedy and random arms are deterministic. This is a reason to repeat the run before leaning on the exact OpenEvolve margins.
 
+## A third task family, and run 7 in progress
+
+[`family3/FAMILY3.md`](family3/FAMILY3.md) -- built and verified 2026-12-29.
+[`bench7/PLAN7.md`](bench7/PLAN7.md) -- preregistered and frozen 2026-12-29T00:16:40Z, **before
+the run started**. The run is executing; **no result exists yet** and none is claimed here.
+
+**Why a third family: the published reading of runs 1-6 may flatter itself.** "Generalizes
+across packing worlds, not beyond" rests on two families -- packing and scheduling -- that are
+the same shape of problem. Both score every available candidate and take the argmax, so a
+formula and any increasing transform of it (f, 2f, f+1, exp(f)) make identical decisions in
+both. Two families of one shape may be one family tested twice.
+
+Online knapsack with irrevocable accept/reject has no argmax. The formula produces a
+**threshold** compared against an arriving item's value density; its absolute magnitude decides,
+and monotone transforms change the answer. A rule that is good at ranking says nothing about
+where to put a threshold.
+
+Checks run before any arm touched the family: the fast simulator against an independently
+written scalar one, **768 instance-formula pairs, 0 mismatches**; the reference rule identical
+to its paper's own definition on all four worlds; the score floor never negative; mutation
+reaching all five leaves. The reference is the ZCL threshold policy (Zhou, Chakrabarty & Lukose,
+WINE 2008), reimplemented from the paper and expressible in the formula language, so every arm
+starts from a published algorithm. The room scan, and therefore the choice of worlds, was done
+**before** any arm comparison: all four worlds usable, 0.17 to 0.33 of room above the reference.
+
+`PLAN7.md` records the prediction before the data exists: **CAIN mid-field, nearer run 4's
+result than run 6's, at roughly 2 in 3** -- because the quantity the search must get right here,
+where to put a threshold, is not what its archive's behaviour cells describe. Recorded so that
+whichever way it lands cannot be narrated afterwards as the expected one.
+
 ## Run 6: the wins hold on packing families never searched
 
 [`run6/RESULT6.md`](run6/RESULT6.md) -- preregistered 2026-12-28T23:32:34Z, run 2026-12-29, 800 rows.
