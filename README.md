@@ -14,7 +14,7 @@ Frozen head-to-head comparisons between the parent-selection rules of **CAIN-42*
 
 **On a third problem: none of seven, fifth of ten.** Run 7 (`bench7/`, `run7/`) used online knapsack, which has a different structure. All seven tests are inconclusive. See [`run7/RESULT7.md`](run7/RESULT7.md).
 
-**And what CAIN discovers does not travel at all.** Run 5 (`transfer/`, `run5/`) scored its packing formulas on scheduling: worse than the baseline on 0 of 20 tasks, and worse than the formula its own search started from.
+**And what CAIN discovers does not travel at all.** Run 5 (`transfer/`, `run5/`) scored its packing formulas on scheduling: better than the baseline on 0 of 20 tasks, and worse than the formula its own search started from.
 
 Runs 4, 5 and 7 were all preregistered, and `PLAN4.md` named the failure as the more likely outcome **before** the run. Runs 1 and 2 are not retracted; their plans, seeds and data are untouched. The measurements were right. The generalisation would have been wrong.
 
