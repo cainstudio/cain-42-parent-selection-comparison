@@ -76,7 +76,7 @@
    "plan": "PLAN5.md",
    "frozen": "2026-12-28T22:58:42Z",
    "prediction": "T2 will show no difference; nothing transferred",
-   "outcome": "worse than its own starting formula on 0 of 20 tasks",
+   "outcome": "worse than its own starting formula on 20 of 20 tasks",
    "correct": true,
    "attributed_to": "EXTERNAL_LLM_AGENT"
   },
